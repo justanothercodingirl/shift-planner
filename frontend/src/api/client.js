@@ -10,6 +10,35 @@ export class ApiError extends Error {
   }
 }
 
+// Fetches a file (for example a CSV export) as a Blob. Errors have the same shape
+// as in request(). A plain link cannot send the token, which is why this exists.
+export async function requestFile(path, { token } = {}) {
+  let response
+  try {
+    response = await fetch(path, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+  } catch {
+    throw new ApiError({
+      status: 0,
+      code: 'NETWORK_ERROR',
+      message: 'Could not reach the server. Please try again.',
+    })
+  }
+
+  if (!response.ok) {
+    const error = (await response.json().catch(() => null))?.error
+    throw new ApiError({
+      status: response.status,
+      code: error?.code ?? 'UNKNOWN_ERROR',
+      message: error?.message ?? 'Something went wrong.',
+      violations: error?.violations ?? [],
+    })
+  }
+
+  return response.blob()
+}
+
 export async function request(path, { method = 'GET', body, token } = {}) {
   const headers = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'

@@ -177,6 +177,43 @@ final class AssignmentRepositoryTest extends KernelTestCase
         );
     }
 
+    public function testFindsTheAssignmentsOfShiftsThatStartInTheMonthWithBothEndsIncluded(): void
+    {
+        $anna = $this->employee('Anna');
+        $this->assign($anna, $this->shift('2031-01-31', '22:00', '06:00')); // overnight: starts in January
+        $this->assign($anna, $this->shift('2031-02-01', '08:00', '12:00'));
+        $this->assign($anna, $this->shift('2031-02-28', '08:00', '12:00'));
+        $this->assign($anna, $this->shift('2031-03-01', '08:00', '12:00'));
+
+        $found = $this->assignments->findInMonth(new \DateTimeImmutable('2031-02-01'), new \DateTimeImmutable('2031-02-28'));
+
+        self::assertSame(
+            ['02-01', '02-28'],
+            array_map(static fn (Assignment $a): string => $a->getShift()->getDate()->format('m-d'), $found),
+        );
+    }
+
+    public function testFindInMonthCanBeLimitedToOneEmployeeAndIsOrderedByNameThenDate(): void
+    {
+        $zed = $this->employee('Zed');
+        $amy = $this->employee('Amy');
+        $this->assign($zed, $this->shift('2031-02-02', '08:00', '12:00'));
+        $this->assign($amy, $this->shift('2031-02-10', '08:00', '12:00'));
+        $this->assign($amy, $this->shift('2031-02-03', '08:00', '12:00'));
+        $from = new \DateTimeImmutable('2031-02-01');
+        $to = new \DateTimeImmutable('2031-02-28');
+
+        $everyone = array_map(
+            static fn (Assignment $a): string => $a->getEmployee()->getName().' '.$a->getShift()->getDate()->format('d'),
+            $this->assignments->findInMonth($from, $to),
+        );
+        $onlyZed = $this->assignments->findInMonth($from, $to, $zed);
+
+        self::assertSame(['Amy 03', 'Amy 10', 'Zed 02'], $everyone);
+        self::assertCount(1, $onlyZed);
+        self::assertSame('Zed', $onlyZed[0]->getEmployee()->getName());
+    }
+
     private function publishRoster(): void
     {
         $this->roster->publish();

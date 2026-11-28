@@ -115,6 +115,35 @@ class AssignmentRepository extends ServiceEntityRepository
         ));
     }
 
+    /**
+     * The assignments of every shift that starts between the two dates (both
+     * included), in draft and published rosters, with shift, roster and employee
+     * loaded together. Optionally only one employee's. Ordered by employee name,
+     * then date and start time. A shift counts for the month it starts in.
+     *
+     * @return list<Assignment>
+     */
+    public function findInMonth(\DateTimeImmutable $from, \DateTimeImmutable $to, ?Employee $employee = null): array
+    {
+        $query = $this->createQueryBuilder('a')
+            ->addSelect('s', 'r', 'e')
+            ->join('a.shift', 's')
+            ->join('s.roster', 'r')
+            ->join('a.employee', 'e')
+            ->where('s.date >= :from')
+            ->andWhere('s.date <= :to')
+            ->setParameter('from', $from, Types::DATE_IMMUTABLE)
+            ->setParameter('to', $to, Types::DATE_IMMUTABLE)
+            ->orderBy('e.name', 'ASC')
+            ->addOrderBy('s.date', 'ASC')
+            ->addOrderBy('s.startTime', 'ASC');
+        if (null !== $employee) {
+            $query->andWhere('a.employee = :employee')->setParameter('employee', $employee);
+        }
+
+        return array_values($query->getQuery()->getResult());
+    }
+
     /** @return list<Assignment> all assignments of all shifts in the roster, in one query */
     public function findByRoster(Roster $roster): array
     {
