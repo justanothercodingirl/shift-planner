@@ -71,9 +71,11 @@ Friendly, but dense information (the roster grid) stays easy to read.
 | 7 | My availability | phone | Cannot work, Would prefer, weekly and one-off entries |
 | 8 | Employee swaps | phone | needs my answer, my requests, withdraw |
 | 9 | Add availability | phone sheet | default, end before start error |
+| 10 | Hours overview | desktop | month with totals, Published / Draft / Total |
+| 11 | Roster PDF (email attachment) | A4 | open position, overnight shift |
 
 Every screen also needs loading, empty and error states.
-Not designed yet: hours overview (task 28).
+Not drawn yet: the employee view of the hours overview (own row only, no draft columns).
 
 ## Demo content for mockups
 Manager Mara Keller (shift lead). Staff: Anna (barista, kitchen, bar), Ben (service), Clara (kitchen), Max Muller (barista, bar).

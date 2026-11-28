@@ -11,7 +11,7 @@ export default function EmployeeRow({ employee, onEdit, onDeactivate }) {
       <td>{labelOf(CONTRACT_TYPES, employee.contractType)}</td>
       <td>{employee.maxWeeklyHours} h</td>
       <td>
-        <Badge tone={employee.active ? 'good' : 'muted'}>
+        <Badge tone={employee.active ? 'success' : 'neutral'}>
           {employee.active ? 'Active' : 'Inactive'}
         </Badge>
       </td>

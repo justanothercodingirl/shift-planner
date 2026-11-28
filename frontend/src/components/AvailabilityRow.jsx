@@ -10,7 +10,7 @@ export default function AvailabilityRow({ entry, onEdit, onDelete }) {
         {entry.startTime} to {entry.endTime}
       </td>
       <td>
-        <Badge tone={entry.type === 'preferred' ? 'good' : 'neutral'}>
+        <Badge tone={entry.type === 'preferred' ? 'success' : 'accent'}>
           {labelOf(AVAILABILITY_TYPES, entry.type)}
         </Badge>
       </td>

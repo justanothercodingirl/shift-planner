@@ -1,0 +1,81 @@
+/* Design tokens from docs/DESIGN.md. Light mode only.
+   Change a value in DESIGN.md first, log it in DECISIONS.md, then here. */
+:root {
+  /* Surfaces and lines */
+  --color-bg: #fafaf7;
+  --color-surface: #ffffff;
+  --color-column: #f1f2ee;
+  --color-border: #e4e7eb;
+  --color-border-strong: #7b8794;
+
+  /* Text */
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+
+  /* Accent */
+  --color-accent: #c2542d;
+  --color-accent-hover: #a8431f;
+  --color-accent-soft: #fbe9e2;
+  --color-accent-ink: #8f3a1a;
+  --color-on-accent: #ffffff;
+
+  /* Status pairs: text colour and background */
+  --color-success: #1f6b43;
+  --color-success-bg: #e6f4ec;
+  --color-warning: #7a4f00;
+  --color-warning-bg: #fff4d6;
+  --color-error: #8c1d18;
+  --color-error-bg: #fdecea;
+  --color-info: #0b5560;
+  --color-info-bg: #e3f4f6;
+  --color-neutral: #3e4c59;
+  --color-neutral-bg: #eef0f3;
+
+  /* Type: system stack, no web font */
+  --font-sans:
+    system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-17: 17px;
+  --font-size-22: 22px;
+  --font-size-26: 26px;
+  --font-size-28: 28px;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+  --radius-pill: 999px;
+
+  /* Shadow: only on dialogs and the phone sheet */
+  --shadow-dialog: 0 12px 32px rgba(31, 41, 51, 0.24);
+
+  /* Focus ring: 2 px accent, 2 px offset */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-offset: 2px;
+
+  /* Control height: 44 px on phones, 40 px from 768 px up */
+  --control-height: 44px;
+  --badge-height: 24px;
+}
+
+/* The one breakpoint (768 px) cannot be a variable in a media query,
+   so every stylesheet repeats it: phone first, wider from 768 px. */
+@media (min-width: 768px) {
+  :root {
+    --control-height: 40px;
+  }
+}

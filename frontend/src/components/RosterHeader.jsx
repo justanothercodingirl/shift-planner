@@ -10,7 +10,7 @@ export default function RosterHeader({ roster, onPublish, publishing }) {
       <h1>Roster</h1>
       {roster && (
         <div className="header-actions">
-          <Badge tone={published ? 'good' : 'neutral'}>
+          <Badge tone={published ? 'success' : 'accent'}>
             {published ? 'Published' : 'Draft'}
           </Badge>
           {!published && (

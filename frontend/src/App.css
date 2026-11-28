@@ -1,4 +1,8 @@
+/* Screen layouts. Shared look (buttons, inputs, badges, error boxes, dialogs)
+   lives in styles/base.css; colours and sizes in styles/tokens.css. */
+
 .page {
+  width: 100%;
   max-width: 360px;
   margin: 0 auto;
   padding: 48px 16px;
@@ -12,81 +16,6 @@
   margin-top: 16px;
 }
 
-.text-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--text-h);
-
-  input,
-  select {
-    font: inherit;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text-h);
-    background: var(--bg);
-
-    &:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
-  }
-}
-
-.page button,
-.layout-header button {
-  font: inherit;
-  padding: 8px 14px;
-  border: 2px solid transparent;
-  border-radius: 6px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    border-color: var(--accent-border);
-  }
-  &:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-}
-
-.error-message {
-  margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid #d14343;
-  border-radius: 6px;
-  color: #d14343;
-  background: rgba(209, 67, 67, 0.08);
-
-  p {
-    margin: 0;
-  }
-  ul {
-    margin: 6px 0 0;
-    padding-left: 18px;
-  }
-}
-
-.warning-message {
-  margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid #c58a00;
-  border-radius: 6px;
-  color: #c58a00;
-  background: rgba(197, 138, 0, 0.08);
-
-  p {
-    margin: 0;
-  }
-  ul {
-    margin: 6px 0 8px;
-    padding-left: 18px;
-  }
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -98,11 +27,12 @@
   align-items: center;
   gap: 24px;
   padding: 12px 24px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
   text-align: left;
 
   strong {
-    color: var(--text-h);
+    color: var(--color-text);
   }
   nav {
     display: flex;
@@ -110,11 +40,11 @@
     gap: 16px;
   }
   nav a {
-    color: var(--text);
+    color: var(--color-text-muted);
     text-decoration: none;
 
     &.active {
-      color: var(--accent);
+      color: var(--color-accent-ink);
       font-weight: 600;
     }
   }
@@ -140,7 +70,7 @@
 
 .muted {
   margin: 0;
-  opacity: 0.8;
+  color: var(--color-text-muted);
 }
 
 .panel {
@@ -149,8 +79,9 @@
   gap: 12px;
   margin: 16px 0;
   padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
 
   h2 {
     margin: 0;
@@ -171,10 +102,10 @@
   th,
   td {
     padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-border);
   }
   th {
-    color: var(--text-h);
+    color: var(--color-text-muted);
     font-weight: 600;
   }
   tr.inactive {
@@ -184,24 +115,6 @@
     display: flex;
     gap: 8px;
     white-space: nowrap;
-  }
-}
-
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 13px;
-  background: var(--accent-bg);
-  color: var(--accent);
-
-  &.badge-good {
-    background: rgba(46, 160, 67, 0.15);
-    color: #2ea043;
-  }
-  &.badge-muted {
-    background: var(--code-bg);
-    color: var(--text);
   }
 }
 
@@ -218,7 +131,7 @@
 
   strong {
     min-width: 190px;
-    color: var(--text-h);
+    color: var(--color-text);
     text-align: center;
   }
 }
@@ -236,13 +149,14 @@
   gap: 8px;
   min-height: 160px;
   padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-column);
 
   h3 {
     margin: 0 0 4px;
     font-size: 15px;
-    color: var(--text-h);
+    color: var(--color-text);
   }
 }
 
@@ -251,16 +165,16 @@
   flex-direction: column;
   gap: 2px;
   padding: 8px;
-  border: 1px solid var(--accent-border);
-  border-radius: 6px;
-  background: var(--accent-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
   font-size: 14px;
 
   strong {
-    color: var(--text-h);
+    color: var(--color-text);
   }
   .next-day {
-    color: var(--accent);
+    color: var(--color-info);
     font-weight: 600;
   }
 }
@@ -269,32 +183,37 @@
   margin: 0;
 }
 
-.page button.shift-card-edit {
-  display: flex;
+button.shift-card-edit {
+  align-items: flex-start;
+  justify-content: flex-start;
   flex-direction: column;
   gap: 2px;
   width: 100%;
+  min-height: 0;
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--text);
+  color: var(--color-text);
   font-size: 14px;
+  font-weight: 400;
   text-align: left;
 
   &:hover:not(:disabled) {
-    color: var(--accent);
+    background: transparent;
+    color: var(--color-accent);
   }
 }
 
-.page button.assign-button {
+button.assign-button {
   align-self: flex-start;
   margin-top: 4px;
+  min-height: 0;
   padding: 4px 10px;
   font-size: 13px;
 }
 
 .assigned-names {
-  color: var(--text-h);
+  color: var(--color-text);
 }
 
 .assign-dialog {
@@ -304,7 +223,7 @@
 
   h2 {
     margin: 0;
-    color: var(--text-h);
+    color: var(--color-text);
   }
   .error-message {
     margin-top: 0;
@@ -337,31 +256,25 @@
   }
 }
 
-.page button.add-shift {
+button.add-shift {
+  min-height: 0;
   padding: 6px 8px;
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--color-border-strong);
   background: transparent;
-  color: var(--text);
+  color: var(--color-text-muted);
   font-size: 14px;
+  font-weight: 400;
 
   &:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--color-accent);
+    background: transparent;
+    color: var(--color-accent);
   }
 }
 
 .shift-dialog {
   width: min(420px, calc(100% - 32px));
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--text);
   text-align: left;
-
-  &::backdrop {
-    background: rgba(0, 0, 0, 0.55);
-  }
 }
 
 .shift-form {
@@ -371,7 +284,7 @@
 
   h2 {
     margin: 0;
-    color: var(--text-h);
+    color: var(--color-text);
   }
   .error-message {
     margin-top: 0;
@@ -384,13 +297,14 @@
   gap: 8px 16px;
   margin: 0;
   padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
 
   legend {
     padding: 0 4px;
-    color: var(--text-h);
+    color: var(--color-text);
     font-size: 14px;
+    font-weight: 600;
   }
   label {
     display: flex;

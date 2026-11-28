@@ -17,7 +17,7 @@ export default function MyShiftRow({ shift, openSwap, onRequestSwap }) {
       <td>{labelOf(POSITIONS, shift.requiredPosition)}</td>
       <td className="actions">
         {openSwap ? (
-          <Badge>{describeOpenSwap(openSwap)}</Badge>
+          <Badge tone="accent">{describeOpenSwap(openSwap)}</Badge>
         ) : (
           <button type="button" onClick={() => onRequestSwap(shift)}>
             Request swap
