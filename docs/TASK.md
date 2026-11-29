@@ -53,7 +53,7 @@ One task = one commit. Work in order.
 - [x] 31. chore: add design tokens and base styles (tokens.css, buttons, badges, inputs ErrorMessage)
 - [x] 32. feat: restyle app layout and header (name instead of email, Hours link, phone tab bar)
 - [x] 33. feat: restyle login page
-- [ ] 34. feat: restyle roster week view and shift cards
+- [x] 34. feat: restyle roster week view and shift cards
 - [ ] 35. feat: restyle employee list and employee form dialog
 - [ ] 36. feat: restyle swap screens for manager and employee
 - [ ] 37. feat: restyle my shifts screen with weekly hours bar

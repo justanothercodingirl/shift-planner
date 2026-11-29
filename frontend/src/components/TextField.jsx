@@ -1,9 +1,11 @@
+// A labelled input. hint is an optional helper line under the field.
 export default function TextField({
   label,
   type = 'text',
   value,
   onChange,
   autoComplete,
+  hint,
   ...inputProps
 }) {
   return (
@@ -17,6 +19,7 @@ export default function TextField({
         required
         {...inputProps}
       />
+      {hint && <span className="field-hint">{hint}</span>}
     </label>
   )
 }

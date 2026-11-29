@@ -1,0 +1,92 @@
+/* The employees screen: list cells and the add / edit dialog. */
+
+.page-subtitle {
+  margin-top: var(--space-1);
+}
+
+/* Names, emails and contracts stay on one line; only the position badges wrap. */
+@media (min-width: 768px) {
+  .employee-table td {
+    white-space: nowrap;
+  }
+}
+
+.person-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+tr.inactive .avatar {
+  border-color: var(--color-border);
+  color: var(--color-neutral);
+  background: var(--color-neutral-bg);
+}
+
+.position-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Dialog */
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  .error-message {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .employee-dialog {
+    width: min(640px, calc(100% - 32px));
+  }
+}
+
+/* "Can also work as": a row of pills, each with a checkbox. */
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: var(--weight-semibold);
+  }
+}
+
+.choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.choice-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+  &:has(input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}

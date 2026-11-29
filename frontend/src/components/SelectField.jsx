@@ -1,4 +1,5 @@
-export default function SelectField({ label, value, onChange, options }) {
+// A labelled dropdown. hint is an optional helper line under the field.
+export default function SelectField({ label, value, onChange, options, hint }) {
   return (
     <label className="text-field">
       <span>{label}</span>
@@ -9,6 +10,7 @@ export default function SelectField({ label, value, onChange, options }) {
           </option>
         ))}
       </select>
+      {hint && <span className="field-hint">{hint}</span>}
     </label>
   )
 }

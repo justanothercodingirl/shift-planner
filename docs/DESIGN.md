@@ -35,6 +35,7 @@ Friendly, but dense information (the roster grid) stays easy to read.
 
 - Font: system UI stack, no web font. Sizes 12, 13, 14, 15, 17, 22, 26, 28 px. Weights 400, 600, 700.
 - Spacing: 4, 8, 12, 16, 24, 32 px. Radius: 8 px buttons and inputs, 12 px cards, 16 px dialogs, 999 px badges.
+- Content width: at most 1200 px, with 24 px side padding (16 px on a phone). The header uses the same width.
 - Shadow: only on dialogs and the phone sheet. Cards use a 1 px border.
 
 ## Rules

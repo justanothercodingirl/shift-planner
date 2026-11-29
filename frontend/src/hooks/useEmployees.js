@@ -54,6 +54,7 @@ export default function useEmployees() {
     employees,
     loading,
     error,
+    clearError: () => setError(null),
     create: (employee) => act((token) => createEmployee(token, employee)),
     update: (id, employee) =>
       act((token) => updateEmployee(token, id, employee)),

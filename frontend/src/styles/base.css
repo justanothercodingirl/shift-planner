@@ -206,6 +206,7 @@ button.button-danger {
 
 .field-hint {
   font-size: var(--font-size-13);
+  font-weight: var(--weight-regular);
   color: var(--color-text-muted);
 }
 
@@ -214,6 +215,18 @@ button.button-danger {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
+
+  /* Let a field shrink with its column instead of pushing the form wider. */
+  > * {
+    min-width: 0;
+  }
+}
+
+/* A row that puts its two fields one under the other on a phone. */
+@media (max-width: 767.98px) {
+  .form-row-stack {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The buttons at the bottom of a form: the main action last, on the right.
