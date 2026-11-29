@@ -1,13 +1,6 @@
 /* Screen layouts. Shared look (buttons, inputs, badges, error boxes, dialogs)
    lives in styles/base.css; colours and sizes in styles/tokens.css. */
 
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
-}
-
 .header-actions {
   display: flex;
   align-items: center;

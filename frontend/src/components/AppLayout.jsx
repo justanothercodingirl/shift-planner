@@ -1,9 +1,9 @@
 import { Link, Outlet } from 'react-router-dom'
 import { EMPLOYEE_NAV, MANAGER_NAV } from '../constants/navigation.js'
 import useAuth from '../hooks/useAuth.js'
+import Brand from './Brand.jsx'
 import HeaderNav from './HeaderNav.jsx'
 import HeaderUser from './HeaderUser.jsx'
-import Logo from './Logo.jsx'
 import TabBar from './TabBar.jsx'
 import UserMenu from './UserMenu.jsx'
 
@@ -22,8 +22,7 @@ export default function AppLayout() {
       <header className="app-header">
         <div className="app-header-inner">
           <Link to="/" className="app-brand">
-            <Logo />
-            Shift Planner
+            <Brand />
           </Link>
           <HeaderNav items={items} hiddenOnPhone={!isManager} />
           <HeaderUser {...person} />

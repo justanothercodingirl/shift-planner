@@ -18,6 +18,7 @@ export default function LoginForm({ onSubmit, loading }) {
         value={email}
         onChange={setEmail}
         autoComplete="username"
+        placeholder="name@example.com"
       />
       <TextField
         label="Password"
@@ -26,7 +27,7 @@ export default function LoginForm({ onSubmit, loading }) {
         onChange={setPassword}
         autoComplete="current-password"
       />
-      <button type="submit" disabled={loading}>
+      <button type="submit" className="button-primary" disabled={loading}>
         {loading ? 'Signing in…' : 'Sign in'}
       </button>
     </form>
