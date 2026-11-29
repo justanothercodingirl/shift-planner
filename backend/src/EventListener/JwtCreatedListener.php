@@ -11,9 +11,10 @@ use Lexik\Bundle\JWTAuthenticationBundle\Events;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 
 /**
- * Adds the id of the login's Employee to the token, so the browser knows which
- * availability URLs are "its own". It is only used to build URLs and for display:
- * the server still decides who may do what (AvailabilityVoter).
+ * Adds the id and the name of the login's Employee to the token, so the browser
+ * knows which availability URLs are "its own" and whom to greet in the header.
+ * Both are only used to build URLs and for display: the server still decides who
+ * may do what (AvailabilityVoter). A login without an Employee has null for both.
  */
 #[AsEventListener(event: Events::JWT_CREATED)]
 final class JwtCreatedListener
@@ -27,6 +28,10 @@ final class JwtCreatedListener
         $user = $event->getUser();
         $employee = $user instanceof User ? $this->employees->findOneByUser($user) : null;
 
-        $event->setData([...$event->getData(), 'employeeId' => $employee?->getId()]);
+        $event->setData([
+            ...$event->getData(),
+            'employeeId' => $employee?->getId(),
+            'name' => $employee?->getName(),
+        ]);
     }
 }

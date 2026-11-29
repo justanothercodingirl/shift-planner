@@ -1,14 +1,6 @@
 /* Screen layouts. Shared look (buttons, inputs, badges, error boxes, dialogs)
    lives in styles/base.css; colours and sizes in styles/tokens.css. */
 
-.page {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  padding: 48px 16px;
-  text-align: left;
-}
-
 .login-form {
   display: flex;
   flex-direction: column;
@@ -20,52 +12,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.layout-header {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface);
-  text-align: left;
-
-  strong {
-    color: var(--color-text);
-  }
-  nav {
-    display: flex;
-    flex: 1;
-    gap: 16px;
-  }
-  nav a {
-    color: var(--color-text-muted);
-    text-decoration: none;
-
-    &.active {
-      color: var(--color-accent-ink);
-      font-weight: 600;
-    }
-  }
-}
-
-.layout-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.page-wide {
-  max-width: 1000px;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 .muted {
@@ -116,11 +62,6 @@
     gap: 8px;
     white-space: nowrap;
   }
-}
-
-.page-roster {
-  max-width: 1280px;
-  overflow-x: auto;
 }
 
 .week-navigator {
@@ -270,11 +211,6 @@ button.add-shift {
     background: transparent;
     color: var(--color-accent);
   }
-}
-
-.shift-dialog {
-  width: min(420px, calc(100% - 32px));
-  text-align: left;
 }
 
 .shift-form {

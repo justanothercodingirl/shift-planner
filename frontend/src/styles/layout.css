@@ -1,0 +1,219 @@
+/* The frame around signed-in pages: header, phone tab bar, page containers.
+   Phone first; the layout widens at 768 px. */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* Room for the fixed tab bar below the page content (phone only). */
+.layout-has-tabs {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.app-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.app-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: auto;
+  font-size: var(--font-size-17);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Page links: a manager's row sits under the header on a phone and scrolls
+   sideways if it is too wide. */
+.app-nav {
+  display: flex;
+  order: 3;
+  gap: var(--space-1);
+  width: 100%;
+  overflow-x: auto;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-control);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--color-neutral-bg);
+    }
+    &.active {
+      background: var(--color-accent-soft);
+      color: var(--color-accent-ink);
+    }
+  }
+}
+
+.app-nav-desktop-only {
+  display: none;
+}
+
+/* Signed-in person: inline on desktop, behind the initials on a phone. */
+.app-user {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.app-user-name {
+  font-weight: var(--weight-semibold);
+}
+
+.user-menu {
+  position: relative;
+
+  summary {
+    display: flex;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+    }
+  }
+}
+
+.user-menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 200px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* Phone tab bar (employees) */
+.tab-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: var(--space-2) var(--space-2)
+    calc(var(--space-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 56px;
+    font-size: var(--font-size-13);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    text-decoration: none;
+
+    &.active {
+      color: var(--color-accent-ink);
+
+      .tab-bar-icon {
+        background: var(--color-accent-soft);
+      }
+    }
+  }
+}
+
+.tab-bar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+}
+
+/* Page containers */
+.page {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+  text-align: left;
+}
+
+.page-wide,
+.page-roster {
+  max-width: 1120px;
+}
+
+.page-roster {
+  overflow-x: auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .app-header-inner {
+    flex-wrap: nowrap;
+    padding: var(--space-3) var(--space-5);
+  }
+  .app-brand {
+    margin-right: 0;
+  }
+  .app-nav {
+    order: 0;
+    flex: 1;
+    width: auto;
+    overflow: visible;
+  }
+  .app-nav-desktop-only {
+    display: flex;
+  }
+  .app-user {
+    display: flex;
+  }
+  .user-menu,
+  .tab-bar {
+    display: none;
+  }
+  .layout-has-tabs {
+    padding-bottom: 0;
+  }
+  .page {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+}

@@ -60,6 +60,29 @@ final class JwtCreatedListenerTest extends KernelTestCase
         self::assertNull($event->getData()['employeeId']);
     }
 
+    public function testTheTokenCarriesTheNameOfTheEmployee(): void
+    {
+        $user = $this->user('anna-name@example.com');
+        $employee = new Employee($user, 'Anna Berg', Position::Barista, ContractType::PartTime, 20);
+        self::getContainer()->get(EmployeeRepository::class)->save($employee);
+
+        $event = new JWTCreatedEvent(['username' => 'anna-name@example.com'], $user);
+        ($this->listener)($event);
+
+        self::assertSame('Anna Berg', $event->getData()['name']);
+    }
+
+    public function testAUserWithoutAnEmployeeHasNoName(): void
+    {
+        $user = $this->user('nobody-name@example.com');
+
+        $event = new JWTCreatedEvent(['username' => 'nobody-name@example.com'], $user);
+        ($this->listener)($event);
+
+        self::assertArrayHasKey('name', $event->getData());
+        self::assertNull($event->getData()['name']);
+    }
+
     private function user(string $email): User
     {
         $user = new User($email, 'hash', UserRole::Employee);

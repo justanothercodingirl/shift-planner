@@ -184,6 +184,22 @@ button.button-danger {
   }
 }
 
+/* Avatar: a person's initials in a soft accent circle. */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-bold);
+  color: var(--color-accent-ink);
+  background: var(--color-accent-soft);
+}
+
 /* The one error box and the publish warning box. */
 .error-message,
 .warning-message {

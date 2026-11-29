@@ -45,12 +45,12 @@ One task = one commit. Work in order.
 - [x] 27. feat: add my shifts screen in React
 
 ## Phase 6: Finish
-- [ ] 28. feat: add hours overview and CSV export
+- [x] 28. feat: add hours overview and CSV export
 - [ ] 29. chore: add Docker setup for PHP, Postgres and Node
 - [ ] 30. chore: add GitHub Actions pipeline and README with screenshots
 
 ## Phase 7: Visual Design
-- [ ] 31. chore: add design tokens and base styles (tokens.css, buttons, badges, inputs ErrorMessage)
+- [x] 31. chore: add design tokens and base styles (tokens.css, buttons, badges, inputs ErrorMessage)
 - [ ] 32. feat: restyle app layout and header (name instead of email, Hours link, phone tab bar)
 - [ ] 33. feat: restyle login page
 - [ ] 34. feat: restyle roster week view and shift cards

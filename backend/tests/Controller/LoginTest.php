@@ -104,6 +104,24 @@ final class LoginTest extends WebTestCase
         self::assertNull($payload['employeeId']);
     }
 
+    public function testTokenCarriesTheEmployeeNameOrNull(): void
+    {
+        $this->login(self::EMAIL, self::PASSWORD);
+        $withoutEmployee = self::getContainer()->get(JWTTokenManagerInterface::class)->parse($this->responseData()['token'] ?? '');
+        self::assertArrayHasKey('name', $withoutEmployee);
+        self::assertNull($withoutEmployee['name']);
+
+        $user = self::getContainer()->get(UserRepository::class)->findOneBy(['email' => self::EMAIL]);
+        self::assertNotNull($user);
+        self::getContainer()->get(EmployeeRepository::class)->save(
+            new Employee($user, 'Mara Keller', Position::ShiftLead, ContractType::FullTime, 40),
+        );
+
+        $this->login(self::EMAIL, self::PASSWORD);
+        $withEmployee = self::getContainer()->get(JWTTokenManagerInterface::class)->parse($this->responseData()['token'] ?? '');
+        self::assertSame('Mara Keller', $withEmployee['name']);
+    }
+
     private function login(string $email, string $password): void
     {
         $this->client->request(

@@ -1,0 +1,9 @@
+// Line icons on a 24 x 24 grid (stroke 2, round ends), drawn by Icon.jsx.
+// Add a name here when a screen needs a new icon; there is no icon library.
+export const ICON_PATHS = {
+  calendar:
+    'M7 3v3M17 3v3M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16',
+  clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2',
+  swap: 'M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4',
+  hours: 'M5 20V10M12 20V4M19 20v-7',
+}

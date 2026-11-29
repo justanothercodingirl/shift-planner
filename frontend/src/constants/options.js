@@ -50,3 +50,6 @@ export const SWAP_STATUSES = [
 export function labelOf(options, value) {
   return options.find((option) => option.value === value)?.label ?? value
 }
+
+// The role of a signed-in person as shown in the header.
+export const ROLE_LABELS = { manager: 'Manager', employee: 'Employee' }

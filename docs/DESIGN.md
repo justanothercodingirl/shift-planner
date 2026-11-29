@@ -49,12 +49,13 @@ Friendly, but dense information (the roster grid) stays easy to read.
 ## Components
 - Button: primary (accent fill), secondary (white, grey border), danger (error-coloured text). One height per breakpoint.
 - Badge: pill, 24 px high, text always present. Colours from the token pairs above.
-- Header (desktop): logo, nav (active item in accent-soft), name, role badge, Log out. Manager nav: Roster, Employees, Swaps.
-- Tab bar (phone, employees): My shifts, Availability, Swaps. Active tab uses accent-ink and a soft pill behind the icon.
+- Header (desktop): logo, nav (active item in accent-soft), name, role badge, Log out. Manager nav: Roster, Employees, Swaps, Hours. Employee nav: My shifts, My availability, Swaps, Hours.
+- Header (phone): logo and the person's initials. Tapping the initials opens a small panel with name, role and Log out (the phone header has no room for them). A manager keeps the nav in a row under the header, scrolling sideways if needed.
+- Tab bar (phone, employees): My shifts, Availability, Swaps, Hours (a fourth tab, so employees reach their hours on a phone). Active tab uses accent-ink and a soft pill behind the icon.
 - Shift card (manager): time, "+1 day" for overnight, position, "n of N assigned", names, "Needs n more" or "Fully staffed", Assign button.
 - Shift row (employee): date block, time, position, Request swap or a status badge.
 - Hours bar (employee): "20 of 20 h" with an 8 px accent progress bar per week.
-- Dialog (desktop) and bottom sheet (phone): title, fields, actions at the bottom, errors at the top.
+- Dialog (desktop) and bottom sheet (phone): title, fields, actions at the bottom, errors at the top. One native `<dialog>`; below 768 px CSS pins it to the bottom with a grab handle, from 768 px it is centred.
 - Table: 1 px row borders, header in small caps, wraps in a scroll box on small screens.
 - Form: label above, helper text below, error text replaces helper text and turns the border red.
 - Chips (checkbox pills): "Can also work as"; checked chip uses accent border and accent-soft fill.
