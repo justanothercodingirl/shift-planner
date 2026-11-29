@@ -30,5 +30,5 @@ export default function useSwapRequests() {
     }
   }, [run, version])
 
-  return { requests, loading, error, reload }
+  return { requests, loading, error, reload, version }
 }

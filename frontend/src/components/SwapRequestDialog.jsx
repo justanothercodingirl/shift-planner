@@ -61,24 +61,24 @@ export default function SwapRequestDialog({
             </p>
           )}
           {options.length > 0 && (
-            <>
-              <SelectField
-                label="Colleague"
-                options={options}
-                value={selected}
-                onChange={setChoice}
-              />
-              <p className="muted">
-                Only colleagues who can take this shift are listed.
-              </p>
-            </>
+            <SelectField
+              label="Colleague"
+              options={options}
+              value={selected}
+              onChange={setChoice}
+              hint="Only colleagues who can take this shift are listed."
+            />
           )}
           <div className="form-actions">
-            <button type="submit" disabled={busy || !selected}>
-              {busy ? 'Sending…' : 'Send request'}
-            </button>
             <button type="button" onClick={onClose}>
               Cancel
+            </button>
+            <button
+              type="submit"
+              className="button-primary"
+              disabled={busy || !selected}
+            >
+              {busy ? 'Sending…' : 'Send request'}
             </button>
           </div>
         </form>

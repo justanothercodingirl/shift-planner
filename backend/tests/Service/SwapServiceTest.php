@@ -457,6 +457,85 @@ final class SwapServiceTest extends KernelTestCase
         $this->service->approve((int) $request->getId());
     }
 
+    // ---- checking an accepted request before approving ----------------------------
+
+    public function testCheckingAnAcceptedRequestForAColleagueWhoFitsFindsNothing(): void
+    {
+        $request = $this->acceptedRequest();
+        $this->signInAs($this->manager);
+
+        // The shift has one place and Anna holds it, but a handover keeps the headcount: no SHIFT_FULL.
+        self::assertSame([], $this->service->checkApproval((int) $request->getId()));
+    }
+
+    public function testCheckingReportsEveryRuleTheColleagueWouldBreak(): void
+    {
+        $request = $this->acceptedRequest();
+        // Meanwhile Bea was given an overlapping shift on the same day.
+        $this->saveAssignment($this->createShift($this->roster, '2031-02-04', '10:00', '16:00', Position::Barista, 1), $this->bea);
+        $this->signInAs($this->manager);
+
+        $codes = array_map(
+            static fn ($violation): string => $violation->code,
+            $this->service->checkApproval((int) $request->getId()),
+        );
+
+        self::assertContains('OVERLAP', $codes);
+    }
+
+    public function testCheckingNeverChangesAnything(): void
+    {
+        $request = $this->acceptedRequest();
+        // The shift was given to someone else meanwhile: approving would cancel the request, checking must not.
+        $cleo = $this->createEmployee('Cleo', Position::Barista);
+        $this->assignment->reassignTo($cleo);
+        self::getContainer()->get(AssignmentRepository::class)->save($this->assignment);
+        $this->signInAs($this->manager);
+
+        $this->service->checkApproval((int) $request->getId());
+
+        $this->em->clear();
+        self::assertSame(SwapStatus::Accepted, self::getContainer()->get(SwapRequestRepository::class)->find((int) $request->getId())?->getStatus());
+    }
+
+    public function testCheckingARequestThatCannotBeApprovedIsRefused(): void
+    {
+        $pending = $this->ask($this->bea);
+        $this->signInAs($this->manager);
+
+        try {
+            $this->service->checkApproval((int) $pending->getId());
+            self::fail('The colleague has not answered yet.');
+        } catch (SwapNotInStateException) {
+        }
+
+        $this->signInAs($this->bea->getUser());
+        $this->service->decline((int) $pending->getId());
+        $this->signInAs($this->manager);
+
+        $this->expectException(SwapDeclinedException::class);
+        $this->service->checkApproval((int) $pending->getId());
+    }
+
+    public function testCheckingAnUnknownRequestIsNotFound(): void
+    {
+        $this->expectException(SwapRequestNotFoundException::class);
+
+        $this->service->checkApproval(999999);
+    }
+
+    public function testCheckingARequestForADeactivatedColleagueIsRefused(): void
+    {
+        $gone = $this->createEmployee('Gone', Position::Barista, active: false);
+        $request = $this->saveSwap($this->shift, $this->assignment, $this->anna, $gone);
+        $request->accept();
+        self::getContainer()->get(SwapRequestRepository::class)->save($request);
+        $this->signInAs($this->manager);
+
+        $this->expectException(EmployeeInactiveException::class);
+        $this->service->checkApproval((int) $request->getId());
+    }
+
     public function testTheManagerRejectsAPendingOrAcceptedRequest(): void
     {
         $pending = $this->ask($this->bea);

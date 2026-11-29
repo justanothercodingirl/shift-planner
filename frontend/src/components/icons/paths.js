@@ -6,6 +6,7 @@ export const ICON_PATHS = {
   clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2',
   swap: 'M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4',
   hours: 'M5 20V10M12 20V4M19 20v-7',
+  check: 'M5 13l4 4L19 7',
   chevronLeft: 'M15 6l-6 6 6 6',
   chevronRight: 'M9 6l6 6-6 6',
   warning:

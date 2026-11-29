@@ -45,9 +45,28 @@
     }
   }
 
+  /* A long badge in an action cell (an open swap on My shifts) wraps instead
+     of making the table wider than the screen. */
+  td.actions .badge {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
   tr.inactive td {
     background: var(--color-bg);
     color: var(--color-text-muted);
+  }
+}
+
+/* A table that stays a table on a phone needs less padding to fit the screen. */
+@media (max-width: 767.98px) {
+  .data-table:not(.data-table-stack) {
+    th,
+    td {
+      padding-right: var(--space-2);
+      padding-left: var(--space-2);
+    }
   }
 }
 

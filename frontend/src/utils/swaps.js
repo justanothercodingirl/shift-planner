@@ -6,6 +6,16 @@ export function describeShift(shift) {
   return `${formatDay(shift.date)}, ${shift.startTime}–${shift.endTime}, ${labelOf(POSITIONS, shift.requiredPosition)}`
 }
 
+// "Thu 3 Dec · 09:00–17:00": when a shift is, for the heading of a swap card.
+export function describeWhen(shift, separator = ' · ') {
+  return `${formatDay(shift.date)}${separator}${shift.startTime}–${shift.endTime}`
+}
+
+// "Kitchen": the position the shift needs.
+export function positionOf(shift) {
+  return labelOf(POSITIONS, shift.requiredPosition)
+}
+
 // The request that is still waiting for someone (pending or accepted) which
 // the given employee made for one of their shifts, or undefined.
 export function openSwapFor(requests, assignmentId, employeeId) {

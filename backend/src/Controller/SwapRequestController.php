@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Dto\CreateSwapRequest;
 use App\Dto\SwapCandidateResponse;
+use App\Dto\SwapCheckResponse;
 use App\Dto\SwapListQuery;
 use App\Dto\SwapRequestResponse;
 use App\Service\SwapService;
@@ -39,6 +40,13 @@ final class SwapRequestController
     public function list(#[MapQueryString] SwapListQuery $query = new SwapListQuery()): JsonResponse
     {
         return new JsonResponse(array_map(SwapRequestResponse::from(...), $this->swaps->list($query->status)));
+    }
+
+    #[Route('/api/swap-requests/{id}/check', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[IsGranted('ROLE_MANAGER')]
+    public function check(int $id): JsonResponse
+    {
+        return new JsonResponse(SwapCheckResponse::from($this->swaps->checkApproval($id)));
     }
 
     #[Route('/api/swap-requests/{id}/accept', requirements: ['id' => '\d+'], methods: ['POST'])]

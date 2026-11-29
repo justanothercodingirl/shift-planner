@@ -26,3 +26,9 @@ export function swapAction(token, id, action) {
     token,
   })
 }
+
+// What the manager sees before approving: { violations: [{ code, reason }] }, the
+// rules the colleague would break if they took the shift now (empty = it works).
+export function checkSwap(token, id) {
+  return request(`/api/swap-requests/${id}/check`, { token })
+}

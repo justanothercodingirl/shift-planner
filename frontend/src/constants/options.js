@@ -39,11 +39,11 @@ export const REPEATS = [
 
 // The statuses of a swap request, with the badge colour that fits each.
 export const SWAP_STATUSES = [
-  { value: 'pending', label: 'Waiting for colleague', tone: 'accent' },
-  { value: 'accepted', label: 'Waiting for manager', tone: 'accent' },
+  { value: 'pending', label: 'Waiting for colleague', tone: 'warning' },
+  { value: 'accepted', label: 'Waiting for manager', tone: 'info' },
   { value: 'declined', label: 'Declined', tone: 'neutral' },
   { value: 'approved', label: 'Approved', tone: 'success' },
-  { value: 'rejected', label: 'Rejected', tone: 'neutral' },
+  { value: 'rejected', label: 'Rejected', tone: 'error' },
   { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
 ]
 

@@ -1,6 +1,7 @@
 import SwapRequestRow from './SwapRequestRow.jsx'
 
-// A titled table of swap requests, or a sentence when there are none.
+// A titled table of swap requests, or a sentence when there are none. On a phone
+// every row becomes a card.
 export default function SwapRequestList({
   title,
   requests,
@@ -15,7 +16,7 @@ export default function SwapRequestList({
       {requests.length === 0 ? (
         <p className="muted">{emptyText}</p>
       ) : (
-        <table className="data-table">
+        <table className="data-table data-table-stack">
           <thead>
             <tr>
               <th>Shift</th>

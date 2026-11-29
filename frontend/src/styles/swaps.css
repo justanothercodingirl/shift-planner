@@ -1,0 +1,76 @@
+/* The swaps screens: approval and answer cards, my requests, the green rule check. */
+
+.swap-cards {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.swap-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+
+  h3 {
+    font-size: var(--font-size-17);
+    font-weight: var(--weight-bold);
+  }
+  .error-message {
+    margin-top: 0;
+  }
+}
+
+.swap-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.check-ok {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
+  color: var(--color-success);
+}
+
+.swap-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: auto;
+
+  button {
+    flex: 1;
+  }
+}
+
+/* My own requests: the text on the left, Withdraw on the right. */
+.swap-card-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.swap-card-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .swap-cards {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .swap-actions button {
+    flex: none;
+  }
+}

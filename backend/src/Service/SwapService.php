@@ -93,6 +93,29 @@ class SwapService
         ));
     }
 
+    /**
+     * What the manager sees on an approval card before pressing Approve: every
+     * rule the colleague would break if they took the shift now, empty when the
+     * handover would work. It asks what approve() asks about the rules (a request
+     * that cannot be approved, a deactivated colleague, the same check as for
+     * accepting) but only reads: unlike approve() it never cancels a request whose
+     * assignment has changed. Manager only (checked on the route).
+     *
+     * @return list<Violation>
+     */
+    public function checkApproval(int $id): array
+    {
+        $request = $this->get($id);
+        $this->assertCanBecome($request, SwapStatus::Approved);
+
+        $target = $request->getTarget();
+        if (!$target->isActive()) {
+            throw new EmployeeInactiveException($target->getName());
+        }
+
+        return $this->violationsFor($target, $request->getShift());
+    }
+
     /** The colleague agrees. The rules run for them now, so they hear about a problem at once. */
     public function accept(int $id): SwapRequest
     {

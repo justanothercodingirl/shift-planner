@@ -15,6 +15,7 @@ use App\Repository\AssignmentRepository;
 use App\Repository\EmployeeRepository;
 use App\Repository\RosterRepository;
 use App\Repository\ShiftRepository;
+use App\Repository\SwapRequestRepository;
 use App\Repository\UserRepository;
 
 /** Anna (the test employee login) works Tuesday 2031-02-04 08:00 to 14:00 as a barista and asks Bea, another barista, to take it. */
@@ -225,6 +226,65 @@ final class SwapApiTest extends ApiTestCase
 
         $this->call('POST', "/api/swap-requests/$id/cancel", null, $annaToken);
         self::assertResponseStatusCodeSame(409);
+    }
+
+    public function testTheManagerChecksAnAcceptedRequestBeforeApproving(): void
+    {
+        $this->call('POST', $this->askUrl(), ['targetEmployeeId' => $this->bea->getId()], $this->employeeToken());
+        $id = $this->body()['id'];
+        $this->call('POST', "/api/swap-requests/$id/accept", null, $this->login(self::BEA_EMAIL));
+        self::assertResponseStatusCodeSame(200);
+
+        $this->call('GET', "/api/swap-requests/$id/check", null, $this->managerToken());
+
+        self::assertResponseStatusCodeSame(200);
+        self::assertSame(['violations' => []], $this->body());
+    }
+
+    public function testTheCheckListsEveryBrokenRuleWithItsCodeAndReason(): void
+    {
+        $this->call('POST', $this->askUrl(), ['targetEmployeeId' => $this->ben->getId()], $this->employeeToken());
+        $id = $this->body()['id'];
+        // Ben works service and the shift needs a barista, so he could not accept; make the request accepted directly.
+        $repository = self::getContainer()->get(SwapRequestRepository::class);
+        $request = $repository->find($id);
+        self::assertNotNull($request);
+        $request->accept();
+        $repository->save($request);
+
+        $this->call('GET', "/api/swap-requests/$id/check", null, $this->managerToken());
+
+        self::assertResponseStatusCodeSame(200);
+        $violations = $this->body()['violations'];
+        self::assertSame(['POSITION_MISMATCH'], array_column($violations, 'code'));
+        self::assertSame(['code', 'reason'], array_keys($violations[0]));
+        self::assertStringContainsString('Ben', $violations[0]['reason']);
+    }
+
+    public function testTheCheckIsForTheManagerAndKnowsWhatItRefuses(): void
+    {
+        $annaToken = $this->employeeToken();
+        $this->call('POST', $this->askUrl(), ['targetEmployeeId' => $this->bea->getId()], $annaToken);
+        $id = $this->body()['id'];
+
+        $this->call('GET', "/api/swap-requests/$id/check");
+        self::assertResponseStatusCodeSame(401);
+
+        foreach ([$annaToken, $this->login(self::BEA_EMAIL)] as $token) {
+            $this->call('GET', "/api/swap-requests/$id/check", null, $token);
+            self::assertResponseStatusCodeSame(403);
+            self::assertSame('FORBIDDEN', $this->body()['error']['code']);
+        }
+
+        $managerToken = $this->managerToken();
+        $this->call('GET', '/api/swap-requests/999999/check', null, $managerToken);
+        self::assertResponseStatusCodeSame(404);
+        self::assertSame('SWAP_REQUEST_NOT_FOUND', $this->body()['error']['code']);
+
+        // Still waiting for the colleague: nothing to approve yet.
+        $this->call('GET', "/api/swap-requests/$id/check", null, $managerToken);
+        self::assertResponseStatusCodeSame(409);
+        self::assertSame('SWAP_NOT_IN_STATE', $this->body()['error']['code']);
     }
 
     public function testTheManagerRejects(): void

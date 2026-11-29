@@ -1,4 +1,10 @@
-import { ACTION_LABELS, actionsFor, describeShift } from '../utils/swaps.js'
+import {
+  ACTION_LABELS,
+  actionsFor,
+  describeShift,
+  describeWhen,
+  positionOf,
+} from '../utils/swaps.js'
 import SwapStatusBadge from './SwapStatusBadge.jsx'
 
 // One swap request: the shift, who asks whom, the status, and the buttons the
@@ -14,11 +20,14 @@ export default function SwapRequestRow({ request, viewer, busy, onAction }) {
 
   return (
     <tr>
-      <td>{describeShift(request.shift)}</td>
-      <td>
+      <td className="name-cell">
+        <strong>{describeWhen(request.shift, ', ')}</strong>
+        <span className="muted"> · {positionOf(request.shift)}</span>
+      </td>
+      <td data-label="Who">
         {request.requester.name} → {request.target.name}
       </td>
-      <td>
+      <td data-label="Status">
         <SwapStatusBadge status={request.status} />
       </td>
       <td className="actions">
