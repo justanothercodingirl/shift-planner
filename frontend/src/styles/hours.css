@@ -1,0 +1,75 @@
+/* The hours overview: the summary cards and the number columns of the table. */
+
+.hours-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+
+  &.single {
+    grid-template-columns: minmax(0, 240px);
+  }
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.stat-label {
+  font-size: var(--font-size-14);
+  color: var(--color-text-muted);
+}
+
+.stat-value {
+  font-size: var(--font-size-22);
+  font-weight: var(--weight-bold);
+}
+
+.stat-card-accent {
+  border-color: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  background: var(--color-accent-soft);
+
+  .stat-label,
+  .stat-value {
+    color: var(--color-accent-ink);
+  }
+}
+
+/* On a phone the totals row is left out: the cards above show the same numbers. */
+@media (max-width: 767.98px) {
+  .hours-table tfoot {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hours-summary {
+    gap: var(--space-4);
+  }
+  .stat-card {
+    padding: var(--space-4) var(--space-5);
+  }
+  .stat-value {
+    font-size: var(--font-size-28);
+  }
+
+  .hours-table {
+    .number {
+      text-align: right;
+    }
+    td.total {
+      font-weight: var(--weight-bold);
+    }
+    tfoot th {
+      border-bottom: 0;
+      background: var(--color-bg);
+      font-weight: var(--weight-bold);
+    }
+  }
+}

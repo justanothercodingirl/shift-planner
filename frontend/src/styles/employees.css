@@ -11,14 +11,6 @@
   }
 }
 
-.person-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
-}
-
 tr.inactive .avatar {
   border-color: var(--color-border);
   color: var(--color-neutral);

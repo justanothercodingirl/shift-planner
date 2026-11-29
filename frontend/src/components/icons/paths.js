@@ -7,6 +7,7 @@ export const ICON_PATHS = {
   swap: 'M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4',
   hours: 'M5 20V10M12 20V4M19 20v-7',
   check: 'M5 13l4 4L19 7',
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
   pencil: 'M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20zM14 7l3 3',
   trash:
     'M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3',

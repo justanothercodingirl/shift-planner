@@ -30,23 +30,6 @@
   background: var(--color-warning-bg);
 }
 
-.week-navigator {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-4) 0 var(--space-5);
-
-  strong {
-    padding: 0 var(--space-2);
-    font-size: var(--font-size-17);
-  }
-}
-
-.week-summary {
-  margin-left: auto;
-}
-
 .empty-state {
   display: flex;
   flex-direction: column;

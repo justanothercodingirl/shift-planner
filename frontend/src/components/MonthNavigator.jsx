@@ -1,5 +1,7 @@
 import { formatMonth } from '../utils/months.js'
+import PeriodNavigator from './PeriodNavigator.jsx'
 
+// Previous / next month and a shortcut back to this month.
 export default function MonthNavigator({
   month,
   onPrevious,
@@ -7,17 +9,12 @@ export default function MonthNavigator({
   onThisMonth,
 }) {
   return (
-    <div className="week-navigator">
-      <button type="button" onClick={onPrevious}>
-        ← Previous
-      </button>
-      <strong>{formatMonth(month)}</strong>
-      <button type="button" onClick={onNext}>
-        Next →
-      </button>
-      <button type="button" onClick={onThisMonth}>
-        This month
-      </button>
-    </div>
+    <PeriodNavigator
+      label={formatMonth(month)}
+      currentLabel="This month"
+      onPrevious={onPrevious}
+      onNext={onNext}
+      onCurrent={onThisMonth}
+    />
   )
 }

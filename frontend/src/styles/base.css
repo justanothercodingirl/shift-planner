@@ -329,6 +329,15 @@ button.icon-button {
   background: var(--color-accent-soft);
 }
 
+/* An avatar followed by a person's name, in a table cell. */
+.person-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
 /* The one error box and the publish warning box. */
 .error-message,
 .warning-message {

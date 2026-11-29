@@ -1,0 +1,18 @@
+/* The previous / next bar above a week (roster) or a month (hours). */
+
+.period-navigator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+
+  strong {
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-17);
+  }
+}
+
+.period-summary {
+  margin-left: auto;
+}

@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import HoursSummary from '../components/HoursSummary.jsx'
 import HoursTable from '../components/HoursTable.jsx'
+import Icon from '../components/icons/Icon.jsx'
 import MonthNavigator from '../components/MonthNavigator.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import useAuth from '../hooks/useAuth.js'
 import useHours from '../hooks/useHours.js'
 import { addMonths, currentMonth } from '../utils/months.js'
@@ -17,29 +20,31 @@ export default function HoursPage() {
 
   return (
     <main className="page page-wide">
-      <div className="page-header">
-        <h1>Hours</h1>
+      <PageHeader title="Hours">
         <button type="button" onClick={downloadCsv} disabled={downloading}>
+          <Icon name="download" size={20} />
           {downloading ? 'Preparing…' : 'Export CSV'}
         </button>
-      </div>
+      </PageHeader>
+      <p className="muted">
+        {isManager
+          ? 'Planned hours per person. A shift counts in the month it starts.'
+          : 'Only your own published shifts are counted. A shift counts in the month it starts.'}
+      </p>
       <MonthNavigator
         month={month}
         onPrevious={() => setMonth(addMonths(month, -1))}
         onNext={() => setMonth(addMonths(month, 1))}
         onThisMonth={() => setMonth(currentMonth())}
       />
-      {!isManager && (
-        <p className="muted">
-          Only your own published shifts are counted. A shift belongs to the
-          month it starts in.
-        </p>
-      )}
       <ErrorMessage error={error} />
       {loading ? (
         <p>Loading…</p>
       ) : (
-        <HoursTable rows={rows} showDraft={isManager} />
+        <>
+          <HoursSummary rows={rows} showDraft={isManager} />
+          <HoursTable rows={rows} showDraft={isManager} />
+        </>
       )}
     </main>
   )

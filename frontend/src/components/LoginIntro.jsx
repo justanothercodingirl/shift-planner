@@ -35,9 +35,7 @@ export default function LoginIntro() {
         <h2 className="login-headline">
           Every station covered. Every rest break respected.
         </h2>
-        <p className="muted">
-          Build the roster, cover every station, and let staff swap shifts.
-        </p>
+        <p className="muted">The roster planner for cafés and restaurants.</p>
         <ul className="sample-shifts">
           {SAMPLE_SHIFTS.map((shift) => (
             <SampleShift key={shift.when} {...shift} />
