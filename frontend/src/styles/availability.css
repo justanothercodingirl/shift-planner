@@ -1,0 +1,145 @@
+/* The availability screen: entry cards and the add / edit sheet with its
+   segmented control, weekday pills and radio cards. */
+
+.availability {
+  max-width: 720px;
+
+  > .muted {
+    margin-top: var(--space-2);
+  }
+}
+
+.availability-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.availability-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+
+  h3 {
+    font-size: var(--font-size-17);
+    font-weight: var(--weight-bold);
+  }
+}
+
+.availability-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.availability-actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* The sheet */
+.availability-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  .error-message {
+    margin-top: 0;
+  }
+}
+
+/* "Every week | One day only": a grey track with the chosen one raised. */
+.segmented {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--color-neutral-bg);
+}
+
+.segment {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  border-radius: calc(var(--radius-control) - 2px);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px rgba(31, 41, 51, 0.18);
+  }
+  &:has(input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.weekday-pills {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+
+.weekday-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-14);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+
+  &:has(input:checked) {
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    background: var(--color-accent);
+  }
+  &:has(input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+
+  input {
+    margin-top: var(--space-1);
+  }
+  &:has(input:checked) {
+    border: 2px solid var(--color-accent);
+    padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px);
+    background: var(--color-accent-soft);
+  }
+  &:has(input:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.radio-card-text {
+  display: flex;
+  flex-direction: column;
+}

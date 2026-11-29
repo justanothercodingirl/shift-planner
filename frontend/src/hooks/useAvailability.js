@@ -57,6 +57,7 @@ export default function useAvailability(employeeId) {
     entries,
     loading,
     error,
+    clearError: () => setError(null),
     create: (entry) =>
       act((token) => createAvailability(token, employeeId, entry)),
     update: (id, entry) => act((token) => updateAvailability(token, id, entry)),

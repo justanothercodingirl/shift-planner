@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import './App.css'
 import AppLayout from './components/AppLayout.jsx'
 import HomeRedirect from './components/HomeRedirect.jsx'
 import ManagerRoute from './components/ManagerRoute.jsx'

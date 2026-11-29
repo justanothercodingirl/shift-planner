@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import AvailabilityForm from '../components/AvailabilityForm.jsx'
+import AvailabilityDialog from '../components/AvailabilityDialog.jsx'
 import AvailabilityList from '../components/AvailabilityList.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import useAuth from '../hooks/useAuth.js'
 import useAvailability from '../hooks/useAvailability.js'
 
@@ -12,10 +13,20 @@ const NEW = 'new'
 export default function AvailabilityPage() {
   const { user } = useAuth()
   const employeeId = user?.employeeId ?? null
-  const { entries, loading, error, create, update, remove } =
+  const { entries, loading, error, clearError, create, update, remove } =
     useAvailability(employeeId)
-  // null = form closed, NEW = adding, otherwise the entry being edited
+  // null = dialog closed, NEW = adding, otherwise the entry being edited
   const [editing, setEditing] = useState(null)
+
+  function open(target) {
+    clearError()
+    setEditing(target)
+  }
+
+  function close() {
+    clearError()
+    setEditing(null)
+  }
 
   async function handleSubmit(payload) {
     const saved =
@@ -40,31 +51,37 @@ export default function AvailabilityPage() {
   }
 
   return (
-    <main className="page page-wide">
-      <div className="page-header">
-        <h1>My availability</h1>
-        <button type="button" onClick={() => setEditing(NEW)}>
-          Add availability
+    <main className="page page-wide availability">
+      <PageHeader title="My availability">
+        <button
+          type="button"
+          className="button-primary"
+          onClick={() => open(NEW)}
+        >
+          + Add
         </button>
-      </div>
-      <ErrorMessage error={error} />
-      {editing && (
-        <AvailabilityForm
-          key={editing === NEW ? NEW : editing.id}
-          entry={editing === NEW ? null : editing}
-          onSubmit={handleSubmit}
-          onCancel={() => setEditing(null)}
-        />
-      )}
+      </PageHeader>
+      <p className="muted">
+        You are available by default. Add only the times you cannot work or
+        would prefer.
+      </p>
+      {editing === null && <ErrorMessage error={error} />}
       {loading ? (
         <p>Loading…</p>
       ) : (
         <AvailabilityList
           entries={entries}
-          onEdit={setEditing}
+          onEdit={open}
           onDelete={handleDelete}
         />
       )}
+      <AvailabilityDialog
+        open={editing !== null}
+        entry={editing === NEW ? null : editing}
+        error={error}
+        onSubmit={handleSubmit}
+        onClose={close}
+      />
     </main>
   )
 }

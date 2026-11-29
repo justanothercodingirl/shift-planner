@@ -49,21 +49,6 @@ tr.inactive .avatar {
 }
 
 /* "Can also work as": a row of pills, each with a checkbox. */
-.choice-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-
-  legend {
-    margin-bottom: var(--space-2);
-    padding: 0;
-    font-weight: var(--weight-semibold);
-  }
-}
-
 .choice-chips {
   display: flex;
   flex-wrap: wrap;

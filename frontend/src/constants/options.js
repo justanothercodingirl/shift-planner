@@ -27,14 +27,22 @@ export const WEEKDAYS = [
 ]
 
 export const AVAILABILITY_TYPES = [
-  { value: 'unavailable', label: 'Cannot work' },
-  { value: 'preferred', label: 'Would prefer' },
+  {
+    value: 'unavailable',
+    label: 'Cannot work',
+    description: 'You will not be assigned in this window.',
+  },
+  {
+    value: 'preferred',
+    label: 'Would prefer',
+    description: 'A hint for your manager, not a rule.',
+  },
 ]
 
 // Whether an availability entry repeats every week or applies to one date.
 export const REPEATS = [
   { value: 'weekly', label: 'Every week' },
-  { value: 'date', label: 'One date only' },
+  { value: 'date', label: 'One day only' },
 ]
 
 // The statuses of a swap request, with the badge colour that fits each.

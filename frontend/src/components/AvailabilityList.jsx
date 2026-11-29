@@ -1,5 +1,6 @@
 import AvailabilityRow from './AvailabilityRow.jsx'
 
+// The entries as a column of cards, or a sentence when there are none.
 export default function AvailabilityList({ entries, onEdit, onDelete }) {
   if (entries.length === 0) {
     return (
@@ -10,25 +11,15 @@ export default function AvailabilityList({ entries, onEdit, onDelete }) {
   }
 
   return (
-    <table className="data-table">
-      <thead>
-        <tr>
-          <th>When</th>
-          <th>Time</th>
-          <th>Type</th>
-          <th />
-        </tr>
-      </thead>
-      <tbody>
-        {entries.map((entry) => (
-          <AvailabilityRow
-            key={entry.id}
-            entry={entry}
-            onEdit={onEdit}
-            onDelete={onDelete}
-          />
-        ))}
-      </tbody>
-    </table>
+    <div className="availability-list">
+      {entries.map((entry) => (
+        <AvailabilityRow
+          key={entry.id}
+          entry={entry}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
+      ))}
+    </div>
   )
 }

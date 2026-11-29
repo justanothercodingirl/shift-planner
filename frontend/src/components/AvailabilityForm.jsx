@@ -1,14 +1,21 @@
 import { useState } from 'react'
-import { AVAILABILITY_TYPES, REPEATS, WEEKDAYS } from '../constants/options.js'
+import { AVAILABILITY_TYPES, REPEATS } from '../constants/options.js'
 import useAvailabilityForm from '../hooks/useAvailabilityForm.js'
-import SelectField from './SelectField.jsx'
+import ErrorMessage from './ErrorMessage.jsx'
+import RadioCards from './RadioCards.jsx'
+import SegmentedControl from './SegmentedControl.jsx'
 import TextField from './TextField.jsx'
+import WeekdayPicker from './WeekdayPicker.jsx'
 
 // Adds an availability entry (entry = null) or edits one. onSubmit(payload)
-// resolves to true when the server accepted it.
-export default function AvailabilityForm({ entry, onSubmit, onCancel }) {
+// resolves to true when the server accepted it; error is the server's last
+// refusal. A refusal about the times is shown under the "To" field, any other
+// at the top of the form.
+export default function AvailabilityForm({ entry, error, onSubmit, onCancel }) {
   const form = useAvailabilityForm(entry)
   const [saving, setSaving] = useState(false)
+  const timesError =
+    error?.code === 'AVAILABILITY_TIMES_INVALID' ? error.message : null
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -21,18 +28,17 @@ export default function AvailabilityForm({ entry, onSubmit, onCancel }) {
   }
 
   return (
-    <form className="panel" onSubmit={handleSubmit}>
+    <form className="availability-form" onSubmit={handleSubmit}>
       <h2>{entry ? 'Edit availability' : 'Add availability'}</h2>
-      <SelectField
+      <ErrorMessage error={timesError ? null : error} />
+      <SegmentedControl
         label="Repeats"
         options={REPEATS}
         value={form.values.repeats}
         onChange={form.setField('repeats')}
       />
       {form.values.repeats === 'weekly' ? (
-        <SelectField
-          label="Weekday"
-          options={WEEKDAYS}
+        <WeekdayPicker
           value={form.values.weekday}
           onChange={form.setField('weekday')}
         />
@@ -56,23 +62,26 @@ export default function AvailabilityForm({ entry, onSubmit, onCancel }) {
           type="time"
           value={form.values.endTime}
           onChange={form.setField('endTime')}
+          error={timesError}
         />
       </div>
-      <p className="muted">
-        A whole day is 00:00 to 23:59. The end must be later than the start.
-      </p>
-      <SelectField
+      {!timesError && (
+        <p className="field-hint">
+          A whole day is 00:00 to 23:59. The end must be later than the start.
+        </p>
+      )}
+      <RadioCards
         label="This means you"
         options={AVAILABILITY_TYPES}
         value={form.values.type}
         onChange={form.setField('type')}
       />
-      <div className="form-actions">
-        <button type="submit" disabled={saving}>
-          {saving ? 'Saving…' : 'Save'}
-        </button>
+      <div className="form-actions form-actions-stack">
         <button type="button" onClick={onCancel} disabled={saving}>
           Cancel
+        </button>
+        <button type="submit" className="button-primary" disabled={saving}>
+          {saving ? 'Saving…' : 'Save'}
         </button>
       </div>
     </form>

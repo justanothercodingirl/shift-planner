@@ -135,6 +135,12 @@ button.button-danger {
   }
 }
 
+/* A square button that holds only an icon (give it an aria-label). */
+button.icon-button {
+  width: var(--control-height);
+  padding: 0;
+}
+
 /* Inputs and selects: label above, strong border, error state in red. */
 .text-field {
   display: flex;
@@ -210,6 +216,39 @@ button.button-danger {
   color: var(--color-text-muted);
 }
 
+/* A labelled group of choices (chips, pills, cards): the label is the legend. */
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: var(--space-2);
+    padding: 0;
+    font-weight: var(--weight-semibold);
+  }
+}
+
+/* A real radio or checkbox hidden from the eye but still focusable, so a
+   styled label can stand in for it. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.field-error {
+  font-size: var(--font-size-13);
+  font-weight: var(--weight-regular);
+  color: var(--color-error);
+}
+
 /* Form layout shared by the dialogs and panels. */
 .form-row {
   display: grid;
@@ -242,6 +281,25 @@ button.button-danger {
 
   .action-start {
     margin-right: auto;
+  }
+}
+
+/* On a phone the main action is a full-width button on top and Cancel is plain
+   text under it (the bottom sheets). From 768 px it is the normal row. */
+@media (max-width: 767.98px) {
+  .form-actions-stack {
+    flex-direction: column-reverse;
+    padding-top: 0;
+    border-top: 0;
+
+    button {
+      flex: none;
+      width: 100%;
+    }
+    button:not(.button-primary) {
+      border-color: transparent;
+      background: transparent;
+    }
   }
 }
 
