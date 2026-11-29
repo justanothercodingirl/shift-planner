@@ -64,7 +64,7 @@ export default function ShiftForm({
           onChange={form.setField('endTime')}
         />
       </div>
-      <p className="muted">
+      <p className="field-hint">
         An end time earlier than the start means the shift ends the next day.
       </p>
       <SelectField
@@ -81,17 +81,22 @@ export default function ShiftForm({
         onChange={form.setField('headcount')}
       />
       <div className="form-actions">
-        <button type="submit" disabled={busy}>
-          {busy ? 'Saving…' : 'Save'}
-        </button>
-        <button type="button" onClick={onCancel} disabled={busy}>
-          Cancel
-        </button>
         {shift && (
-          <button type="button" onClick={handleDelete} disabled={busy}>
+          <button
+            type="button"
+            className="button-danger action-start"
+            onClick={handleDelete}
+            disabled={busy}
+          >
             Delete
           </button>
         )}
+        <button type="button" onClick={onCancel} disabled={busy}>
+          Cancel
+        </button>
+        <button type="submit" className="button-primary" disabled={busy}>
+          {busy ? 'Saving…' : 'Save'}
+        </button>
       </div>
     </form>
   )

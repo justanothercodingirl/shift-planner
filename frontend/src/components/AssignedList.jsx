@@ -11,6 +11,7 @@ export default function AssignedList({ assignments, busy, onRemove }) {
           <span>{assignment.employeeName}</span>
           <button
             type="button"
+            className="button-danger"
             disabled={busy}
             onClick={() => onRemove(assignment)}
           >

@@ -1,16 +1,5 @@
-/* Screen layouts. Shared look (buttons, inputs, badges, error boxes, dialogs)
-   lives in styles/base.css; colours and sizes in styles/tokens.css. */
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.muted {
-  margin: 0;
-  color: var(--color-text-muted);
-}
+/* Styles of the screens that have not been restyled yet. Each one moves to its
+   own file in styles/ with its task and this file is deleted at the end. */
 
 .panel {
   display: flex;
@@ -25,11 +14,6 @@
   h2 {
     margin: 0;
   }
-}
-
-.form-actions {
-  display: flex;
-  gap: 8px;
 }
 
 .data-table {
@@ -57,169 +41,6 @@
   }
 }
 
-.week-navigator {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 0;
-
-  strong {
-    min-width: 190px;
-    color: var(--color-text);
-    text-align: center;
-  }
-}
-
-.week-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(130px, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.day-column {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 160px;
-  padding: 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-column);
-
-  h3 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    color: var(--color-text);
-  }
-}
-
-.shift-card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-  font-size: 14px;
-
-  strong {
-    color: var(--color-text);
-  }
-  .next-day {
-    color: var(--color-info);
-    font-weight: 600;
-  }
-}
-
-.empty-state p {
-  margin: 0;
-}
-
-button.shift-card-edit {
-  align-items: flex-start;
-  justify-content: flex-start;
-  flex-direction: column;
-  gap: 2px;
-  width: 100%;
-  min-height: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 400;
-  text-align: left;
-
-  &:hover:not(:disabled) {
-    background: transparent;
-    color: var(--color-accent);
-  }
-}
-
-button.assign-button {
-  align-self: flex-start;
-  margin-top: 4px;
-  min-height: 0;
-  padding: 4px 10px;
-  font-size: 13px;
-}
-
-.assigned-names {
-  color: var(--color-text);
-}
-
-.assign-dialog {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  h2 {
-    margin: 0;
-    color: var(--color-text);
-  }
-  .error-message {
-    margin-top: 0;
-  }
-}
-
-.assigned-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-}
-
-.assign-form {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-
-  .text-field {
-    flex: 1;
-  }
-}
-
-button.add-shift {
-  min-height: 0;
-  padding: 6px 8px;
-  border: 1px dashed var(--color-border-strong);
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: 14px;
-  font-weight: 400;
-
-  &:hover:not(:disabled) {
-    border-color: var(--color-accent);
-    background: transparent;
-    color: var(--color-accent);
-  }
-}
-
-.shift-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  h2 {
-    margin: 0;
-    color: var(--color-text);
-  }
-  .error-message {
-    margin-top: 0;
-  }
-}
-
 .checkbox-group {
   display: flex;
   flex-wrap: wrap;
@@ -240,10 +61,4 @@ button.add-shift {
     align-items: center;
     gap: 6px;
   }
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
 }

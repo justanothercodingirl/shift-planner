@@ -1,0 +1,220 @@
+/* The roster screen: header, week navigator, day columns, shift cards, and the
+   assign and shift dialogs. */
+
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* A notice chip with an icon and text, e.g. "2 shifts understaffed". */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  font-weight: var(--weight-semibold);
+}
+
+.chip-warning {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.week-navigator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+
+  strong {
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-17);
+  }
+}
+
+.week-summary {
+  margin-left: auto;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+/* The week: seven columns that scroll sideways when the screen is too narrow. */
+.week-scroll {
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(140px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.day-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-card);
+  background: var(--color-column);
+
+  &.today {
+    background: var(--color-accent-soft);
+  }
+}
+
+.day-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 28px;
+  padding: var(--space-1) var(--space-1) 0;
+
+  .badge {
+    align-self: center;
+    min-height: 20px;
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-12);
+  }
+}
+
+.day-weekday {
+  font-size: var(--font-size-13);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.day-number {
+  font-size: var(--font-size-22);
+  font-weight: var(--weight-bold);
+}
+
+.shift-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.shift-time {
+  font-size: var(--font-size-15);
+}
+
+/* The staffing badge is small so it fits the narrow card. */
+.shift-card .badge {
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-12);
+  white-space: normal;
+}
+
+.shift-status {
+  font-size: var(--font-size-14);
+}
+
+button.shift-card-edit {
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-weight: var(--weight-regular);
+  text-align: left;
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    color: var(--color-accent-ink);
+  }
+}
+
+button.assign-button {
+  align-self: stretch;
+  margin-top: var(--space-1);
+}
+
+button.add-shift {
+  border: 1px dashed var(--color-border-strong);
+  background: transparent;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: transparent;
+    color: var(--color-accent-ink);
+  }
+}
+
+/* Inside the dialogs */
+.shift-form,
+.assign-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  .error-message {
+    margin-top: 0;
+  }
+}
+
+.assigned-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+  }
+}
+
+.assign-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+
+  .text-field {
+    flex: 1 1 200px;
+  }
+}

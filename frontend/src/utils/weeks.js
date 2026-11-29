@@ -43,10 +43,23 @@ export function formatDay(iso) {
   return label(iso, { weekday: 'short', day: 'numeric', month: 'short' })
 }
 
-// "23 Nov – 29 Nov 2026"
+// "Mon" and "23": the two parts of a day heading in the week grid.
+export function formatWeekday(iso) {
+  return label(iso, { weekday: 'short' })
+}
+
+export function formatDayNumber(iso) {
+  return label(iso, { day: 'numeric' })
+}
+
+// "23 – 29 Nov 2026", or "30 Nov – 6 Dec 2026" when the week spans two months.
 export function formatWeek(mondayIso) {
   const sunday = addDays(mondayIso, 6)
-  const from = label(mondayIso, { day: 'numeric', month: 'short' })
+  const sameMonth = mondayIso.slice(0, 7) === sunday.slice(0, 7)
+  const from = label(
+    mondayIso,
+    sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'short' },
+  )
   const to = label(sunday, { day: 'numeric', month: 'short', year: 'numeric' })
   return `${from} – ${to}`
 }

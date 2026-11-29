@@ -1,10 +1,24 @@
-import { formatDay } from '../utils/weeks.js'
+import { formatDayNumber, formatWeekday } from '../utils/weeks.js'
+import Badge from './Badge.jsx'
 import ShiftCard from './ShiftCard.jsx'
 
-export default function DayColumn({ date, shifts, onAdd, onSelect, onAssign }) {
+// One day of the week: its heading (weekday and date, "Today" marked), the
+// shifts of that day and a button to add another.
+export default function DayColumn({
+  date,
+  isToday,
+  shifts,
+  onAdd,
+  onSelect,
+  onAssign,
+}) {
   return (
-    <section className="day-column">
-      <h3>{formatDay(date)}</h3>
+    <section className={isToday ? 'day-column today' : 'day-column'}>
+      <h3 className="day-heading">
+        <span className="day-weekday">{formatWeekday(date)}</span>
+        <span className="day-number">{formatDayNumber(date)}</span>
+        {isToday && <Badge tone="solid">Today</Badge>}
+      </h3>
       {shifts.length === 0 && <p className="muted">No shifts</p>}
       {shifts.map((shift) => (
         <ShiftCard

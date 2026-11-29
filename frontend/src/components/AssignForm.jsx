@@ -34,7 +34,7 @@ export default function AssignForm({ employees, busy, onAssign }) {
         value={selected}
         onChange={setChoice}
       />
-      <button type="submit" disabled={busy}>
+      <button type="submit" className="button-primary" disabled={busy}>
         {busy ? 'Assigning…' : 'Assign'}
       </button>
     </form>

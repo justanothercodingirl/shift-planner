@@ -13,6 +13,7 @@ import usePublishRoster from '../hooks/usePublishRoster.js'
 import useRoster from '../hooks/useRoster.js'
 import useShiftActions from '../hooks/useShiftActions.js'
 import useShiftDialog from '../hooks/useShiftDialog.js'
+import { countUnderstaffed, describeShiftCount } from '../utils/shifts.js'
 import { addDays, mondayOf, todayIso } from '../utils/weeks.js'
 
 export default function RosterPage() {
@@ -49,6 +50,7 @@ export default function RosterPage() {
     <main className="page page-roster">
       <RosterHeader
         roster={roster}
+        understaffed={countUnderstaffed(roster?.shifts ?? [])}
         onPublish={publishing.publish}
         publishing={publishing.busy}
       />
@@ -62,6 +64,7 @@ export default function RosterPage() {
         onPrevious={() => setWeekStart(addDays(weekStart, -7))}
         onNext={() => setWeekStart(addDays(weekStart, 7))}
         onToday={() => setWeekStart(mondayOf(todayIso()))}
+        trailing={roster && describeShiftCount(roster.shifts.length)}
       />
       <ErrorMessage error={error} />
       {status === 'loading' && <p>Loading…</p>}
