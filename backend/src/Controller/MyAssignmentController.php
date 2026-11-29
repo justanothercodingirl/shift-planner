@@ -19,6 +19,6 @@ final class MyAssignmentController
     #[Route('/api/me/assignments', methods: ['GET'])]
     public function list(): JsonResponse
     {
-        return new JsonResponse(array_map(MyAssignmentResponse::from(...), $this->myShifts->upcoming()));
+        return new JsonResponse(array_map(MyAssignmentResponse::from(...), $this->myShifts->upcomingWithWeekHours()));
     }
 }

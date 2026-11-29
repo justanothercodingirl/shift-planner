@@ -70,11 +70,27 @@ final class MyAssignmentsApiTest extends ApiTestCase
                 'startTime' => '08:00',
                 'endTime' => '14:00',
                 'requiredPosition' => 'barista',
+                'maxWeeklyHours' => 20,
+                'weekMinutes' => 840,
             ],
             $body[0],
         );
         self::assertSame('bar', $body[1]['requiredPosition']);
         self::assertSame('02:00', $body[1]['endTime']);
+    }
+
+    public function testEveryShiftCarriesTheHoursOfItsWeekAndTheContractMaximum(): void
+    {
+        $this->call('GET', '/api/me/assignments', null, $this->employeeToken());
+
+        // Anna: Monday 6 h plus Tuesday evening to 02:00 (8 h) in the same published week; the draft week is not listed.
+        self::assertSame([840, 840], array_column($this->body(), 'weekMinutes'));
+        self::assertSame([20, 20], array_column($this->body(), 'maxWeeklyHours'));
+
+        $this->call('GET', '/api/me/assignments', null, $this->login('ben-my-shifts@example.com'));
+
+        // Ben works one 6 h shift: nothing of Anna's hours leaks into his week.
+        self::assertSame([360], array_column($this->body(), 'weekMinutes'));
     }
 
     public function testAnotherEmployeeSeesTheirOwnShiftsOnly(): void

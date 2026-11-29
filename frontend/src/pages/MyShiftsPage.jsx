@@ -28,10 +28,10 @@ export default function MyShiftsPage() {
   }
 
   return (
-    <main className="page page-wide">
+    <main className="page page-wide my-shifts">
       <h1>My shifts</h1>
       <ErrorMessage error={error ?? swaps.error} />
-      {loading ? (
+      {loading || swaps.loading ? (
         <p>Loading…</p>
       ) : (
         <MyShiftList

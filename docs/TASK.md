@@ -55,7 +55,7 @@ One task = one commit. Work in order.
 - [x] 33. feat: restyle login page
 - [x] 34. feat: restyle roster week view and shift cards
 - [x] 35. feat: restyle employee list and employee form dialog
-- [ ] 36. feat: restyle swap screens for manager and employee
+- [x] 36. feat: restyle swap screens for manager and employee
 - [ ] 37. feat: restyle my shifts screen with weekly hours bar
 - [ ] 38. feat: restyle availability list and add-availability sheet
 - [ ] 39. feat: restyle hours overview

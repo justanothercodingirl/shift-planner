@@ -1,0 +1,90 @@
+/* My shifts: a week heading with its hours bar, then one card per shift. */
+
+.my-shifts {
+  max-width: 720px;
+
+  h1 {
+    margin-bottom: var(--space-5);
+  }
+}
+
+.my-week + .my-week {
+  margin-top: var(--space-5);
+}
+
+.week-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+
+  h2 {
+    margin: 0;
+  }
+}
+
+/* The bar is a track with an accent fill; its width is set from the hours. */
+.hours-bar {
+  flex-basis: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.hours-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.my-shift-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.my-shift {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.date-block {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.my-shift-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.my-shift-time {
+  font-size: var(--font-size-17);
+}
+
+.my-shift-action {
+  flex: none;
+  max-width: 45%;
+
+  .badge {
+    max-width: 100%;
+    padding-block: var(--space-1);
+    border-radius: var(--radius-control);
+    white-space: normal;
+  }
+}

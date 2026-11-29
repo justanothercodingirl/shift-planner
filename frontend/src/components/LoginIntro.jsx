@@ -33,11 +33,10 @@ export default function LoginIntro() {
           <Brand />
         </div>
         <h2 className="login-headline">
-          The week&apos;s roster, in one place.
+          Every station covered. Every rest break respected.
         </h2>
         <p className="muted">
-          Managers build the week. Staff see their shifts, set availability and
-          swap with a colleague.
+          Build the roster, cover every station, and let staff swap shifts.
         </p>
         <ul className="sample-shifts">
           {SAMPLE_SHIFTS.map((shift) => (

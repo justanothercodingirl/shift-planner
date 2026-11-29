@@ -53,13 +53,18 @@ export function formatDayNumber(iso) {
 }
 
 // "23 – 29 Nov 2026", or "30 Nov – 6 Dec 2026" when the week spans two months.
-export function formatWeek(mondayIso) {
+// { year: false } leaves the year out: "23 – 29 Nov".
+export function formatWeek(mondayIso, { year = true } = {}) {
   const sunday = addDays(mondayIso, 6)
   const sameMonth = mondayIso.slice(0, 7) === sunday.slice(0, 7)
   const from = label(
     mondayIso,
     sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'short' },
   )
-  const to = label(sunday, { day: 'numeric', month: 'short', year: 'numeric' })
+  const to = label(sunday, {
+    day: 'numeric',
+    month: 'short',
+    ...(year ? { year: 'numeric' } : {}),
+  })
   return `${from} – ${to}`
 }

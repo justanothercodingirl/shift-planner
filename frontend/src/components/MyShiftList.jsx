@@ -1,10 +1,12 @@
 import { groupByWeek } from '../utils/shifts.js'
 import { openSwapFor } from '../utils/swaps.js'
-import { formatWeek } from '../utils/weeks.js'
 import MyShiftRow from './MyShiftRow.jsx'
+import WeekHours from './WeekHours.jsx'
 
-// The employee's upcoming shifts, one table per roster week. swapRequests are
-// the employee's swap requests, so a shift with an open one shows its status.
+// The employee's upcoming shifts, one group per roster week with its hours bar.
+// swapRequests are the employee's swap requests, so a shift with an open one
+// shows its status. Every shift carries the hours of its whole week, so the
+// first one of a group speaks for the group.
 export default function MyShiftList({
   shifts,
   swapRequests,
@@ -21,28 +23,22 @@ export default function MyShiftList({
   }
 
   return groupByWeek(shifts).map((week) => (
-    <section key={week.weekStart}>
-      <h2>{formatWeek(week.weekStart)}</h2>
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Day</th>
-            <th>Time</th>
-            <th>Position</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {week.shifts.map((shift) => (
-            <MyShiftRow
-              key={shift.id}
-              shift={shift}
-              openSwap={openSwapFor(swapRequests, shift.id, employeeId)}
-              onRequestSwap={onRequestSwap}
-            />
-          ))}
-        </tbody>
-      </table>
+    <section key={week.weekStart} className="my-week">
+      <WeekHours
+        weekStart={week.weekStart}
+        minutes={week.shifts[0].weekMinutes}
+        maxHours={week.shifts[0].maxWeeklyHours}
+      />
+      <div className="my-shift-list">
+        {week.shifts.map((shift) => (
+          <MyShiftRow
+            key={shift.id}
+            shift={shift}
+            openSwap={openSwapFor(swapRequests, shift.id, employeeId)}
+            onRequestSwap={onRequestSwap}
+          />
+        ))}
+      </div>
     </section>
   ))
 }
