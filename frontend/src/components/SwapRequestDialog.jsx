@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { describePositions } from '../utils/positions.js'
 import { describeShift } from '../utils/swaps.js'
 import ErrorMessage from './ErrorMessage.jsx'
+import Spinner from './Spinner.jsx'
 import SelectField from './SelectField.jsx'
 
 // A modal window to ask a colleague to take over one of my shifts, using the
@@ -52,7 +53,7 @@ export default function SwapRequestDialog({
             decline, then the manager approves.
           </p>
           <ErrorMessage error={candidatesError ?? error} />
-          {loadingCandidates && <p className="muted">Loading colleagues…</p>}
+          {loadingCandidates && <Spinner label="Loading colleagues" inline />}
           {!loadingCandidates && !candidatesError && options.length === 0 && (
             <p className="muted">
               No colleague can take this shift right now: they work another

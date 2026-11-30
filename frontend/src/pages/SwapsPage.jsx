@@ -1,5 +1,6 @@
 import EmployeeSwapView from '../components/EmployeeSwapView.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import ManagerSwapView from '../components/ManagerSwapView.jsx'
 import useAuth from '../hooks/useAuth.js'
 import useSwapActions from '../hooks/useSwapActions.js'
@@ -25,7 +26,7 @@ export default function SwapsPage() {
       <h1>Swaps</h1>
       <ErrorMessage error={actions.error ?? swaps.error} />
       {swaps.loading ? (
-        <p>Loading…</p>
+        <Spinner label="Loading swap requests" />
       ) : isManager ? (
         <ManagerSwapView {...view} version={swaps.version} />
       ) : (

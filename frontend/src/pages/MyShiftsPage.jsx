@@ -1,4 +1,5 @@
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import MyShiftList from '../components/MyShiftList.jsx'
 import SwapRequestDialog from '../components/SwapRequestDialog.jsx'
 import useAuth from '../hooks/useAuth.js'
@@ -32,7 +33,7 @@ export default function MyShiftsPage() {
       <h1>My shifts</h1>
       <ErrorMessage error={error ?? swaps.error} />
       {loading || swaps.loading ? (
-        <p>Loading…</p>
+        <Spinner label="Loading your shifts" />
       ) : (
         <MyShiftList
           shifts={shifts}

@@ -57,6 +57,7 @@ Friendly, but dense information (the roster grid) stays easy to read.
 - Shift row (employee): date block, time, position, Request swap or a status badge.
 - Hours bar (employee): "20 of 20 h" with an 8 px accent progress bar per week.
 - Dialog (desktop) and bottom sheet (phone): title, fields, actions at the bottom, errors at the top. One native `<dialog>`; below 768 px CSS pins it to the bottom with a grab handle, from 768 px it is centred.
+- Spinner: a 32 px ring (accent on accent-soft) centred where a page's content will appear; an inline version (18 px, label shown beside it) for dialogs and cards. It is invisible for the first 0.2 s so quick loads never flash it, always carries a text label for screen readers (`role="status"`), and turns more slowly with reduced motion. Used instead of the text "Loading…"; busy buttons keep their text ("Saving…").
 - Table: 1 px row borders, header in small caps, wraps in a scroll box on small screens.
 - Form: label above, helper text below, error text replaces helper text and turns the border red.
 - Chips (checkbox pills): "Can also work as"; checked chip uses accent border and accent-soft fill.

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import EmployeeDialog from '../components/EmployeeDialog.jsx'
 import EmployeeList from '../components/EmployeeList.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import useEmployees from '../hooks/useEmployees.js'
 import { describeEmployeeCounts } from '../utils/employees.js'
@@ -50,7 +51,7 @@ export default function EmployeesPage() {
       </PageHeader>
       {editing === null && <ErrorMessage error={error} />}
       {loading ? (
-        <p>Loading…</p>
+        <Spinner label="Loading employees" />
       ) : (
         <EmployeeList
           employees={employees}

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AvailabilityDialog from '../components/AvailabilityDialog.jsx'
 import AvailabilityList from '../components/AvailabilityList.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import useAuth from '../hooks/useAuth.js'
 import useAvailability from '../hooks/useAvailability.js'
@@ -67,7 +68,7 @@ export default function AvailabilityPage() {
       </p>
       {editing === null && <ErrorMessage error={error} />}
       {loading ? (
-        <p>Loading…</p>
+        <Spinner label="Loading availability" />
       ) : (
         <AvailabilityList
           entries={entries}

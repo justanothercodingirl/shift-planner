@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import HoursSummary from '../components/HoursSummary.jsx'
 import HoursTable from '../components/HoursTable.jsx'
 import Icon from '../components/icons/Icon.jsx'
@@ -39,7 +40,7 @@ export default function HoursPage() {
       />
       <ErrorMessage error={error} />
       {loading ? (
-        <p>Loading…</p>
+        <Spinner label="Loading hours" />
       ) : (
         <>
           <HoursSummary rows={rows} showDraft={isManager} />

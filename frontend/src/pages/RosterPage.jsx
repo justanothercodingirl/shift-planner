@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import AssignDialog from '../components/AssignDialog.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import Spinner from '../components/Spinner.jsx'
 import MissingRoster from '../components/MissingRoster.jsx'
 import PublishWarnings from '../components/PublishWarnings.jsx'
 import RosterHeader from '../components/RosterHeader.jsx'
@@ -67,7 +68,7 @@ export default function RosterPage() {
         trailing={roster && describeShiftCount(roster.shifts.length)}
       />
       <ErrorMessage error={error} />
-      {status === 'loading' && <p>Loading…</p>}
+      {status === 'loading' && <Spinner label="Loading the roster" />}
       {status === 'missing' && (
         <MissingRoster
           weekStart={weekStart}

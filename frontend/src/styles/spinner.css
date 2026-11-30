@@ -1,0 +1,51 @@
+/* Loading spinner (docs/DESIGN.md, Components). Invisible for the first 0.2 s,
+   so quick loads show nothing at all. */
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  opacity: 0;
+  animation: spinner-appear 0.2s ease-out 0.2s forwards;
+}
+
+.spinner-inline {
+  justify-content: flex-start;
+  padding: var(--space-2) 0;
+}
+
+.spinner-ring {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-accent-soft);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+.spinner-inline .spinner-ring {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+@keyframes spinner-appear {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reduced motion: the ring still turns, but slowly and gently. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner-ring {
+    animation-duration: 2.4s;
+  }
+}

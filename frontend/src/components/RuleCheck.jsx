@@ -1,4 +1,5 @@
 import ErrorMessage from './ErrorMessage.jsx'
+import Spinner from './Spinner.jsx'
 import Icon from './icons/Icon.jsx'
 
 // What the rules say about a colleague taking over a shift: a green line when
@@ -6,7 +7,7 @@ import Icon from './icons/Icon.jsx'
 // rule (its code in bold, then the reason). check is the result of useSwapCheck.
 export default function RuleCheck({ check, colleague }) {
   if (check.loading) {
-    return <p className="muted">Checking the rules for {colleague}…</p>
+    return <Spinner label={`Checking the rules for ${colleague}`} inline />
   }
   if (check.error) return <ErrorMessage error={check.error} />
   if (check.violations.length === 0) {
