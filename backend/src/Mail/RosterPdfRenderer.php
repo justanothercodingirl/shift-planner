@@ -13,9 +13,10 @@ use Dompdf\Options;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
- * The whole roster as a PDF: every day of the week, every shift with its time,
- * position and the people on it, open places marked. Only names are shown, no
- * contact details, so it can be shared among colleagues to arrange swaps.
+ * The whole roster as a PDF (A4, portrait): every day of the week, every shift with
+ * its time, position and the people on it, open places marked. Only names are
+ * shown, no contact details, so it can be shared among colleagues to arrange swaps.
+ * The look is in RosterPdfStyle.
  */
 class RosterPdfRenderer
 {
@@ -43,7 +44,7 @@ class RosterPdfRenderer
 
         $pdf = new Dompdf($options);
         $pdf->loadHtml($this->html($roster));
-        $pdf->setPaper('A4', 'landscape');
+        $pdf->setPaper('A4', 'portrait');
         $pdf->render();
 
         return (string) $pdf->output();
@@ -51,6 +52,36 @@ class RosterPdfRenderer
 
     /** The page as HTML. Everything that comes from the database is escaped. */
     public function html(Roster $roster): string
+    {
+        return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'.RosterPdfStyle::css().'</style></head><body>'
+            .$this->footer()
+            .$this->header()
+            .'<h1>Roster '.$this->e(WeekLabel::of($roster->getWeekStart())).'</h1>'
+            .'<p class="legend">Monday to Sunday. Times are start to end; “+1 day” means the shift ends after midnight.</p>'
+            .'<table class="roster"><thead><tr><th class="c-day">Day</th><th class="c-time">Time</th><th class="c-position">Position</th><th>People</th></tr></thead>'
+            .'<tbody>'.$this->dayRowsOf($roster).'</tbody></table>'
+            .'</body></html>';
+    }
+
+    private function header(): string
+    {
+        return '<table class="head"><tr>'
+            .'<td><img src="'.RosterPdfStyle::logoDataUri().'" alt=""><span class="brand">Shift Planner</span></td>'
+            .'<td class="right">Published roster</td>'
+            .'</tr></table>';
+    }
+
+    /** Repeats at the bottom of every page. */
+    private function footer(): string
+    {
+        return '<div class="foot"><table class="foot"><tr>'
+            .'<td><strong class="legend-open">1 open</strong> means a position that still needs a person. Changes after publishing are emailed to the people affected.</td>'
+            .'<td class="right">Open Shift Planner for swaps</td>'
+            .'</tr></table></div>';
+    }
+
+    /** The seven days, Monday first, as table rows. */
+    private function dayRowsOf(Roster $roster): string
     {
         $shifts = $this->rosters->shiftsOf($roster);
         $assignments = $this->rosters->assignmentsOf($roster);
@@ -65,16 +96,7 @@ class RosterPdfRenderer
             $rows .= $this->dayRows($day, $dayShifts, $assignments);
         }
 
-        return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'
-            .'body{font-family:"DejaVu Sans",sans-serif;font-size:11px;color:#222}'
-            .'h1{font-size:18px;margin:0 0 10px}'
-            .'table{width:100%;border-collapse:collapse}'
-            .'th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}'
-            .'th{background:#eee}.day{font-weight:bold;width:14%}.none{color:#888}em{color:#a33}'
-            .'</style></head><body>'
-            .'<h1>Roster '.$this->e(WeekLabel::of($roster->getWeekStart())).'</h1>'
-            .'<table><tr><th>Day</th><th>Time</th><th>Position</th><th>People</th></tr>'.$rows.'</table>'
-            .'</body></html>';
+        return $rows;
     }
 
     /**
@@ -85,16 +107,15 @@ class RosterPdfRenderer
     {
         $label = $this->e($day->format('D j M'));
         if ([] === $dayShifts) {
-            return '<tr><td class="day">'.$label.'</td><td colspan="3" class="none">no shifts</td></tr>';
+            return '<tr class="day-start"><td class="day">'.$label.'</td><td colspan="3" class="none">no shifts</td></tr>';
         }
 
         $rows = '';
         foreach ($dayShifts as $index => $shift) {
-            $dayCell = 0 === $index
-                ? '<td class="day" rowspan="'.count($dayShifts).'">'.$label.'</td>'
-                : '';
-            $rows .= '<tr>'.$dayCell
-                .'<td>'.$this->e($this->timeOf($shift)).'</td>'
+            // No merged cell: dompdf loses it when a day runs onto the next page.
+            $dayCell = '<td class="day">'.(0 === $index ? $label : '').'</td>';
+            $rows .= '<tr'.(0 === $index ? ' class="day-start"' : '').'>'.$dayCell
+                .'<td>'.$this->timeOf($shift).'</td>'
                 .'<td>'.$this->e(ucfirst($shift->getRequiredPosition()->label())).'</td>'
                 .'<td>'.$this->peopleOf($shift, $assignments[(int) $shift->getId()] ?? []).'</td>'
                 .'</tr>';
@@ -103,11 +124,13 @@ class RosterPdfRenderer
         return $rows;
     }
 
+    /** "09:00–17:00", with the "+1 day" tag when the shift ends after midnight. */
     private function timeOf(Shift $shift): string
     {
-        $overnight = $shift->getEndTime()->format('H:i') < $shift->getStartTime()->format('H:i');
+        $start = $shift->getStartTime()->format('H:i');
+        $end = $shift->getEndTime()->format('H:i');
 
-        return $shift->getStartTime()->format('H:i').'–'.$shift->getEndTime()->format('H:i').($overnight ? ' +1 day' : '');
+        return $this->e($start.'–'.$end).($end < $start ? ' <span class="next-day">+1 day</span>' : '');
     }
 
     /** @param list<Assignment> $assignments */
@@ -119,7 +142,7 @@ class RosterPdfRenderer
         );
         $open = $shift->getHeadcount() - count($assignments);
         if ($open > 0) {
-            $names[] = '<em>'.$open.' open</em>';
+            $names[] = '<strong class="open">'.$open.' open</strong>';
         }
 
         return implode(', ', $names);

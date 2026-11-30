@@ -77,6 +77,7 @@ Friendly, but dense information (the roster grid) stays easy to read.
 | 11 | Roster PDF (email attachment) | A4 | open position, overnight shift |
 
 Every screen also needs loading, empty and error states.
+The PDF (screen 11) is made by dompdf, which has no flexbox or grid and bundles only DejaVu Sans, so it is built from tables and its type is a little smaller than in the picture.
 The employee view of the hours overview is not drawn separately: it is screen 10 with one "Published" card and the employee's own row, without the draft and total columns.
 
 ## Demo content for mockups

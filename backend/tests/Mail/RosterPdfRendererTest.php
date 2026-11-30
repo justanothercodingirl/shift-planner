@@ -65,7 +65,8 @@ final class RosterPdfRendererTest extends KernelTestCase
     {
         $html = $this->renderer->html($this->createRoster()['roster']);
 
-        self::assertStringContainsString('+1 day', $html);
+        // Only Ben's night shift ends after midnight; the legend explains the tag in words.
+        self::assertSame(1, substr_count($html, '<span class="next-day">+1 day</span>'));
     }
 
     public function testOpenPlacesAreShown(): void
@@ -73,8 +74,39 @@ final class RosterPdfRendererTest extends KernelTestCase
         $html = $this->renderer->html($this->createRoster()['roster']);
 
         // Monday morning: one of two places is open; Wednesday kitchen: its only place.
-        self::assertStringContainsString('1 open', $html);
-        self::assertSame(2, substr_count($html, '1 open'));
+        self::assertSame(2, substr_count($html, '<strong class="open">1 open</strong>'));
+    }
+
+    public function testTheHeaderNamesTheProductAndCarriesTheLogo(): void
+    {
+        $html = $this->renderer->html($this->createRoster()['roster']);
+
+        self::assertStringContainsString('Shift Planner', $html);
+        self::assertStringContainsString('Published roster', $html);
+        self::assertStringContainsString('data:image/svg+xml;base64,', $html);
+    }
+
+    public function testTheLegendExplainsTheTimes(): void
+    {
+        $html = $this->renderer->html($this->createRoster()['roster']);
+
+        self::assertStringContainsString('Monday to Sunday. Times are start to end; “+1 day” means the shift ends after midnight.', $html);
+    }
+
+    public function testTheFooterExplainsOpenPlacesAndPointsToTheApp(): void
+    {
+        $html = $this->renderer->html($this->createRoster()['roster']);
+
+        self::assertStringContainsString('means a position that still needs a person. Changes after publishing are emailed to the people affected.', $html);
+        self::assertStringContainsString('Open Shift Planner for swaps', $html);
+    }
+
+    public function testADayWithoutShiftsSaysSo(): void
+    {
+        $html = $this->renderer->html($this->createRoster()['roster']);
+
+        // Tuesday has no shift in the test roster.
+        self::assertStringContainsString('class="none">no shifts</td>', $html);
     }
 
     public function testNamesAreEscapedSoTheyCannotInjectMarkup(): void
@@ -95,5 +127,28 @@ final class RosterPdfRendererTest extends KernelTestCase
 
         self::assertStringStartsWith('%PDF', $pdf);
         self::assertGreaterThan(1000, strlen($pdf));
+    }
+
+    public function testThePageIsA4Portrait(): void
+    {
+        $pdf = $this->renderer->render($this->createRoster()['roster']);
+
+        self::assertSame(1, preg_match('/\/MediaBox\s*\[\s*0(?:\.0+)?\s+0(?:\.0+)?\s+([\d.]+)\s+([\d.]+)\s*\]/', $pdf, $box));
+        self::assertEqualsWithDelta(595, (float) $box[1], 1.0);
+        self::assertEqualsWithDelta(842, (float) $box[2], 1.0);
+    }
+
+    public function testAVeryFullWeekRunsOverToASecondPage(): void
+    {
+        $data = $this->createRoster();
+        for ($i = 0; $i < 70; ++$i) {
+            $day = sprintf('2031-02-%02d', 3 + ($i % 7));
+            $this->createShift($data['roster'], $day, '08:00', '14:00', Position::Barista, 1);
+        }
+
+        $pdf = $this->renderer->render($data['roster']);
+
+        self::assertStringStartsWith('%PDF', $pdf);
+        self::assertGreaterThanOrEqual(2, preg_match_all('/\/Type\s*\/Page\b/', $pdf));
     }
 }
