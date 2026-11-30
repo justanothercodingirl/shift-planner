@@ -1,17 +1,38 @@
 import { useCallback, useMemo, useState } from 'react'
 import { login as loginRequest } from '../api/auth.js'
 import { AuthContext } from './AuthContext.js'
-import { decodeToken } from './decodeToken.js'
+import { decodeToken, isExpired } from './decodeToken.js'
+import { clearToken, readToken, saveToken } from './tokenStorage.js'
 
-// The token lives in memory only (see DECISIONS.md): a page refresh logs the user out.
+// The token saved by an earlier page load of this tab, if it is still usable.
+// An expired or unreadable one is thrown away. It is read straight away (not in
+// an effect), so a refresh never shows the login page for a moment.
+function startingToken() {
+  const saved = readToken()
+  if (saved === null) return null
+  if (isExpired(saved)) {
+    clearToken()
+    return null
+  }
+  return saved
+}
+
+// The token is kept in sessionStorage (see DECISIONS.md): a refresh keeps the
+// user logged in, closing the tab logs them out. Logging out, and a 401 from the
+// server, clear it.
 export default function AuthProvider({ children }) {
-  const [token, setToken] = useState(null)
+  const [token, setToken] = useState(startingToken)
 
   const login = useCallback(async (email, password) => {
-    setToken(await loginRequest(email, password))
+    const received = await loginRequest(email, password)
+    saveToken(received)
+    setToken(received)
   }, [])
 
-  const logout = useCallback(() => setToken(null), [])
+  const logout = useCallback(() => {
+    clearToken()
+    setToken(null)
+  }, [])
 
   const value = useMemo(
     () => ({
