@@ -60,4 +60,9 @@ One task = one commit. Work in order.
 - [x] 38. feat: restyle availability list and add-availability sheet
 - [x] 39. feat: restyle hours overview
 - [x] 40. feat: restyle roster PDF for the publish email
-- [ ] 41. feat: keep the login across a page refresh
+- [x] 41. feat: keep the login across a page refresh
+
+## Phase 8: Speed and polish
+- [ ] 42. chore: enable OPcache for the local API with a project php.ini
+- [ ] 43. feat: fetch a roster week with one request
+- [ ] 44. feat: add a loading spinner
