@@ -1,11 +1,9 @@
 import { request } from './client.js'
 
-export function listRosters(token) {
-  return request('/api/rosters', { token })
-}
-
-export function getRoster(token, id) {
-  return request(`/api/rosters/${id}`, { token })
+// The roster of one week (its Monday as YYYY-MM-DD) with its shifts, in one
+// request. A week without a roster answers 404 with the code ROSTER_NOT_FOUND.
+export function getRosterByWeek(token, weekStart) {
+  return request(`/api/rosters/${weekStart}`, { token })
 }
 
 // Publishes a draft roster. The answer is the roster plus `warnings` (for

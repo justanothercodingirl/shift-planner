@@ -54,7 +54,19 @@ class RosterService
 
     public function get(int $id): Roster
     {
-        return $this->rosters->find($id) ?? throw new RosterNotFoundException($id);
+        return $this->rosters->find($id) ?? throw RosterNotFoundException::forId($id);
+    }
+
+    /** @param string $weekStart the Monday of the week, as Y-m-d */
+    public function getByWeek(string $weekStart): Roster
+    {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $weekStart);
+        // PHP rolls an impossible date such as 2031-13-45 over into a real one; such a week has no roster.
+        if (false === $date || $date->format('Y-m-d') !== $weekStart) {
+            throw RosterNotFoundException::forWeek($weekStart);
+        }
+
+        return $this->rosters->findOneByWeekStart($date) ?? throw RosterNotFoundException::forWeek($weekStart);
     }
 
     /**

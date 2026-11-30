@@ -223,6 +223,50 @@ final class RosterApiTest extends ApiTestCase
         self::assertResponseStatusCodeSame(201);
     }
 
+    public function testGetByWeekReturnsTheSameAnswerAsGetById(): void
+    {
+        $roster = new Roster(new \DateTimeImmutable('2031-03-03'));
+        self::getContainer()->get(RosterRepository::class)->save($roster);
+        self::getContainer()->get(ShiftRepository::class)->save(
+            $this->shift($roster, '2031-03-04', '10:00', '18:00', Position::Kitchen, 1),
+        );
+        $token = $this->managerToken();
+
+        $this->call('GET', '/api/rosters/'.$roster->getId(), token: $token);
+        $byId = $this->body();
+        $this->call('GET', '/api/rosters/2031-03-03', token: $token);
+
+        self::assertResponseStatusCodeSame(200);
+        self::assertSame($byId, $this->body());
+        self::assertCount(1, $this->body()['shifts']);
+    }
+
+    public function testGetByWeekWithoutARosterIs404(): void
+    {
+        $this->call('GET', '/api/rosters/2031-05-05', token: $this->managerToken());
+
+        self::assertResponseStatusCodeSame(404);
+        self::assertSame('ROSTER_NOT_FOUND', $this->body()['error']['code']);
+    }
+
+    public function testGetByWeekNeedsAManager(): void
+    {
+        $this->call('GET', '/api/rosters/2031-03-03');
+        self::assertResponseStatusCodeSame(401);
+
+        $this->call('GET', '/api/rosters/2031-03-03', token: $this->employeeToken());
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testGetByMalformedWeekIsNotARoute(): void
+    {
+        $this->call('GET', '/api/rosters/2031-13-45', token: $this->managerToken());
+        self::assertResponseStatusCodeSame(404);
+
+        $this->call('GET', '/api/rosters/next-week', token: $this->managerToken());
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testUnknownRosterIs404(): void
     {
         $this->call('GET', '/api/rosters/999999', token: $this->managerToken());

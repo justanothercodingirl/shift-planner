@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { createRoster, getRoster, listRosters } from '../api/rosters.js'
+import { createRoster, getRosterByWeek } from '../api/rosters.js'
 import useAuthedRequest from './useAuthedRequest.js'
 
 // Loads the roster of one week (identified by its Monday) together with its shifts.
@@ -17,11 +17,13 @@ export default function useRoster(weekStart) {
 
   useEffect(() => {
     let ignore = false
-    run(async (token) => {
-      const rosters = await listRosters(token)
-      const found = rosters.find((roster) => roster.weekStart === weekStart)
-      return found ? getRoster(token, found.id) : null
-    })
+    run((token) =>
+      getRosterByWeek(token, weekStart).catch((error) => {
+        // A week without a roster is a normal state ("missing"), not a failure.
+        if (error.code === 'ROSTER_NOT_FOUND') return null
+        throw error
+      }),
+    )
       .then((roster) => {
         if (!ignore) setLoaded({ weekStart, roster, error: null })
       })

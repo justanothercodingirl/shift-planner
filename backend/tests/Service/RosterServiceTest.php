@@ -94,6 +94,16 @@ final class RosterServiceTest extends KernelTestCase
         $this->service->get(999999);
     }
 
+    public function testGetByWeekFindsTheRosterOfThatMondayAndThrowsWhenThereIsNone(): void
+    {
+        $created = $this->service->create(new CreateRosterRequest('2031-02-03'));
+
+        self::assertSame($created->getId(), $this->service->getByWeek('2031-02-03')->getId());
+
+        $this->expectException(RosterNotFoundException::class);
+        $this->service->getByWeek('2031-02-10');
+    }
+
     public function testShiftsOfARosterAreOrderedByDateThenStartTime(): void
     {
         $roster = $this->service->create(new CreateRosterRequest('2031-02-03'));
