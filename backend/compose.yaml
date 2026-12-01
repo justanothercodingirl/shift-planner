@@ -1,3 +1,6 @@
+# WARNING: the database volume (backend_database_data) is also used by the root compose.yaml
+# (the one-command Docker stack). Never run both databases at the same time:
+# run `docker compose down` in the project root before starting this one.
 
 services:
 ###> doctrine/doctrine-bundle ###

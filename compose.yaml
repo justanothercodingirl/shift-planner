@@ -1,6 +1,11 @@
 # The whole app for development with one command: docker compose up --build
-# Separate from backend/compose*.yaml (database and Mailpit for `symfony serve`):
-# own database, own volumes, and host ports that do not clash with that set-up.
+#
+# The database uses the existing Docker volume `backend_database_data` (the one
+# backend/compose.yaml uses), so the data you already have shows up here. Only ONE
+# database container may use that volume at a time: before using backend/compose.yaml
+# run `docker compose down` here, and the other way round. The volume is marked
+# `external`, so even `docker compose down -v` never deletes it. On a computer that
+# does not have it yet, create it once: docker volume create backend_database_data
 #
 # Every password and key below is a development value. Never use them anywhere else.
 name: shift-planner
@@ -17,7 +22,7 @@ name: shift-planner
 x-php-environment: &php-environment
   APP_DEBUG: ${APP_DEBUG:-0}
   APP_SECRET: docker-dev-secret-not-for-production
-  DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=16&charset=utf8
+  DATABASE_URL: postgresql://app:!ChangeMe!@database:5432/app?serverVersion=16&charset=utf8
   JWT_PASSPHRASE: ${JWT_PASSPHRASE:-docker-dev-passphrase}
   MAILER_DSN: smtp://mailer:1025
   MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
@@ -39,7 +44,8 @@ services:
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: app
-      POSTGRES_PASSWORD: app
+      # Same dev password as backend/compose.yaml (the data directory remembers it).
+      POSTGRES_PASSWORD: "!ChangeMe!"
     healthcheck:
       test: ["CMD", "pg_isready", "-d", "app", "-U", "app"]
       interval: 5s
@@ -112,6 +118,8 @@ services:
 
 volumes:
   database_data:
+    external: true
+    name: backend_database_data
   vendor:
   var:
   jwt:
