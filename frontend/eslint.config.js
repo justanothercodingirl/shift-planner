@@ -18,4 +18,9 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    // The Vite config runs in Node, not in the browser (it reads process.env).
+    files: ['vite.config.js'],
+    languageOptions: { globals: globals.node },
+  },
 ])

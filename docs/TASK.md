@@ -65,4 +65,4 @@ One task = one commit. Work in order.
 ## Phase 8: Speed and polish
 - [x] 42. chore: enable OPcache for the local API with a project php.ini
 - [x] 43. feat: fetch a roster week with one request
-- [ ] 44. feat: add a loading spinner
+- [x] 44. feat: add a loading spinner

@@ -1,0 +1,118 @@
+# The whole app for development with one command: docker compose up --build
+# Separate from backend/compose*.yaml (database and Mailpit for `symfony serve`):
+# own database, own volumes, and host ports that do not clash with that set-up.
+#
+# Every password and key below is a development value. Never use them anywhere else.
+name: shift-planner
+
+# APP_ENV is left out on purpose: backend/.env says dev, and a real variable would
+# also override the test environment that PHPUnit sets.
+#
+# APP_DEBUG is 0 by default: with debug on, Symfony checks thousands of files for
+# changes on every request, which takes about 1 s each on a Windows folder shared
+# with Docker (0.1 s with it off). PHP code edits still show up within 2 s; after
+# changing config or routes or adding a class run:
+#   docker compose exec php php bin/console cache:clear
+# To get debug mode back (error pages, automatic reload): APP_DEBUG=1 docker compose up -d
+x-php-environment: &php-environment
+  APP_DEBUG: ${APP_DEBUG:-0}
+  APP_SECRET: docker-dev-secret-not-for-production
+  DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=16&charset=utf8
+  JWT_PASSPHRASE: ${JWT_PASSPHRASE:-docker-dev-passphrase}
+  MAILER_DSN: smtp://mailer:1025
+  MESSENGER_TRANSPORT_DSN: doctrine://default?auto_setup=0
+
+x-php: &php
+  build: ./docker/php
+  volumes:
+    - ./backend:/var/www/app
+    # Kept in Docker volumes (not on the Windows disk): much faster, and the
+    # Linux container gets its own vendor/, cache and JWT keys.
+    - vendor:/var/www/app/vendor
+    - var:/var/www/app/var
+    - jwt:/var/www/app/config/jwt
+  environment: *php-environment
+
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    healthcheck:
+      test: ["CMD", "pg_isready", "-d", "app", "-U", "app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - database_data:/var/lib/postgresql/data
+
+  php:
+    <<: *php
+    environment:
+      <<: *php-environment
+      RUN_SETUP: "1"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      # The entrypoint creates this file when install, keys and migrations are done.
+      test: ["CMD-SHELL", "test -f /tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "${API_PORT:-8081}:80"
+    volumes:
+      - ./backend/public:/var/www/app/public:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      php:
+        condition: service_healthy
+
+  # Sends the queued mails (publish, changes, swaps). After changing mail code: docker compose restart worker
+  worker:
+    <<: *php
+    user: www-data
+    command: php bin/console messenger:consume async --time-limit=3600 --memory-limit=128M -vv
+    restart: unless-stopped
+    depends_on:
+      php:
+        condition: service_healthy
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 5173"
+    environment:
+      # Where the dev server forwards /api calls to (see frontend/vite.config.js).
+      API_PROXY_TARGET: http://web
+      # File changes on a Windows disk do not reach a container as events, so Vite looks for them.
+      VITE_USE_POLLING: "true"
+    ports:
+      - "${APP_PORT:-5180}:5173"
+    volumes:
+      - ./frontend:/app
+      - node_modules:/app/node_modules
+    depends_on:
+      - web
+
+  # Catches every mail the app sends. Inbox: http://localhost:8026
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "${MAIL_UI_PORT:-8026}:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+volumes:
+  database_data:
+  vendor:
+  var:
+  jwt:
+  node_modules:
