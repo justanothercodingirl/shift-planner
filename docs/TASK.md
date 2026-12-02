@@ -67,4 +67,4 @@ One task = one commit. Work in order.
 - [x] 43. feat: fetch a roster week with one request
 - [x] 44. feat: add a loading spinner
 - [x] 45. chore: run the Docker stack on the existing database volume
-- [ ] 46. docs: add a comment before every function
+- [x] 46. docs: add a comment before every function
