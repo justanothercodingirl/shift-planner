@@ -12,6 +12,7 @@ export default function useAssignment(shifts, reload) {
   const [shiftId, setShiftId] = useState(null)
   const [error, setError] = useState(null)
 
+  // Runs an authed call and reloads the week; true on success, false (with the error stored) on failure.
   const act = useCallback(
     async (call) => {
       setError(null)
@@ -30,13 +31,17 @@ export default function useAssignment(shifts, reload) {
   return {
     shift: shifts.find((shift) => shift.id === shiftId) ?? null,
     error,
+    // Clears the error and opens the dialog for this shift.
     open: (shift) => {
       setError(null)
       setShiftId(shift.id)
     },
+    // Closes the dialog by forgetting the open shift.
     close: () => setShiftId(null),
+    // POST: puts the employee on the open shift.
     assign: (employeeId) =>
       act((token) => assignEmployee(token, shiftId, employeeId)),
+    // DELETE: takes the person off the shift.
     remove: (assignment) => act((token) => unassign(token, assignment.id)),
   }
 }

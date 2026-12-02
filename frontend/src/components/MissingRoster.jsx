@@ -1,5 +1,6 @@
 import { formatWeek } from '../utils/weeks.js'
 
+// The empty state of a week without a roster, with a button to create it.
 export default function MissingRoster({ weekStart, onCreate, creating }) {
   return (
     <div className="empty-state">

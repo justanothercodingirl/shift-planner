@@ -24,6 +24,9 @@ class RosterMailBuilder
     ) {
     }
 
+    /**
+     * Builds the "roster published" mail: the employee's own shifts as text and the whole roster as a PDF.
+     */
     public function build(Roster $roster, Employee $employee): Email
     {
         $week = WeekLabel::of($roster->getWeekStart());
@@ -36,6 +39,7 @@ class RosterMailBuilder
             ->attach($this->pdf->render($roster), sprintf('roster-%s.pdf', $roster->getWeekStart()->format('Y-m-d')), 'application/pdf');
     }
 
+    /** Writes the mail body; says "no shifts this week" when the employee has none. */
     private function text(Roster $roster, Employee $employee, string $week): string
     {
         $lines = $this->ownShiftLines($roster, $employee);
@@ -46,7 +50,11 @@ class RosterMailBuilder
             ." you can ask your colleagues directly.\n";
     }
 
-    /** @return list<string> one line per shift the employee works, in shift order */
+    /**
+     * One text line for each shift the employee works, in shift order.
+     *
+     * @return list<string> one line per shift the employee works, in shift order
+     */
     private function ownShiftLines(Roster $roster, Employee $employee): array
     {
         $assignments = $this->rosters->assignmentsOf($roster);
@@ -60,7 +68,11 @@ class RosterMailBuilder
         return $lines;
     }
 
-    /** @param list<Assignment> $assignments */
+    /**
+     * True if the employee is among the shift's assignments.
+     *
+     * @param list<Assignment> $assignments
+     */
     private function works(Employee $employee, array $assignments): bool
     {
         foreach ($assignments as $assignment) {
@@ -72,6 +84,7 @@ class RosterMailBuilder
         return false;
     }
 
+    /** One shift as a text line, with "(+1 day)" when it ends after midnight. */
     private function lineOf(Shift $shift): string
     {
         $overnight = $shift->getEndTime()->format('H:i') < $shift->getStartTime()->format('H:i');

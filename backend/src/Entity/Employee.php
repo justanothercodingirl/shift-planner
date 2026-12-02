@@ -31,7 +31,11 @@ class Employee
     #[ORM\Column(type: Types::JSON, enumType: Position::class, options: ['default' => '[]'])]
     private array $additionalPositions;
 
-    /** @param list<Position> $additionalPositions */
+    /**
+     * Creates an active employee and cleans the extra positions (the main one and repeats are dropped).
+     *
+     * @param list<Position> $additionalPositions
+     */
     public function __construct(
         #[ORM\OneToOne(targetEntity: User::class, cascade: ['persist'])]
         #[ORM\JoinColumn(nullable: false, unique: true)]
@@ -102,7 +106,11 @@ class Employee
         return $this->active;
     }
 
-    /** @param list<Position> $additionalPositions */
+    /**
+     * Overwrites the profile fields and cleans the extra positions again; the active flag is not touched.
+     *
+     * @param list<Position> $additionalPositions
+     */
     public function update(
         string $name,
         Position $position,
@@ -123,6 +131,8 @@ class Employee
     }
 
     /**
+     * Removes the main position and repeats from a list of positions, keeping the order.
+     *
      * @param list<Position> $positions
      *
      * @return list<Position> the positions in their order, without the main position and without repeats

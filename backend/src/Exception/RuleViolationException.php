@@ -9,7 +9,11 @@ use App\Rule\Violation;
 /** An assignment breaks one or more rules. All violations are reported at once (422). */
 final class RuleViolationException extends DomainException
 {
-    /** @param non-empty-list<Violation> $violations */
+    /**
+     * 422 RULE_VIOLATION: the message counts the broken rules and every violation goes into violations[].
+     *
+     * @param non-empty-list<Violation> $violations
+     */
     public function __construct(array $violations)
     {
         parent::__construct(

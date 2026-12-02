@@ -11,6 +11,7 @@ import MyShiftsPage from './pages/MyShiftsPage.jsx'
 import RosterPage from './pages/RosterPage.jsx'
 import SwapsPage from './pages/SwapsPage.jsx'
 
+// The route table: the public login, protected pages, manager-only pages and a catch-all redirect.
 export default function App() {
   return (
     <Routes>

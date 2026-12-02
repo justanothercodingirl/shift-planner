@@ -17,6 +17,7 @@ class EmployeeRepository extends ServiceEntityRepository
         parent::__construct($registry, Employee::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(Employee $employee): void
     {
         $this->getEntityManager()->persist($employee);
@@ -29,18 +30,27 @@ class EmployeeRepository extends ServiceEntityRepository
         return $this->findOneBy(['user' => $user]);
     }
 
-    /** @return list<Employee> */
+    /**
+     * Returns every employee, active or not, ordered by name.
+     *
+     * @return list<Employee>
+     */
     public function findAllOrderedByName(): array
     {
         return $this->findBy([], ['name' => 'ASC']);
     }
 
-    /** @return list<Employee> everyone who is not deactivated, by name */
+    /**
+     * Returns only active employees, ordered by name.
+     *
+     * @return list<Employee> everyone who is not deactivated, by name
+     */
     public function findActiveOrderedByName(): array
     {
         return $this->findBy(['active' => true], ['name' => 'ASC']);
     }
 
+    /** Deletes the entity and flushes straight away. */
     public function remove(Employee $employee): void
     {
         $this->getEntityManager()->remove($employee);

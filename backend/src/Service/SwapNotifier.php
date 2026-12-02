@@ -35,6 +35,7 @@ class SwapNotifier
         $this->tellManagers($request, SwapMailEvent::Accepted);
     }
 
+    /** Mails the requester that the colleague declined. */
     public function declined(SwapRequest $request): void
     {
         $this->tellEmployees([$request->getRequester()], $request, SwapMailEvent::Declined);
@@ -49,22 +50,31 @@ class SwapNotifier
         }
     }
 
+    /**
+     * Mails both people when a swap was cancelled because the assignment changed or was removed.
+     */
     public function cancelledBecauseShiftChanged(SwapRequest $request): void
     {
         $this->tellEmployees([$request->getRequester(), $request->getTarget()], $request, SwapMailEvent::ShiftChanged);
     }
 
+    /** Mails the requester and the colleague that the manager approved the swap. */
     public function approved(SwapRequest $request): void
     {
         $this->tellEmployees([$request->getRequester(), $request->getTarget()], $request, SwapMailEvent::Approved);
     }
 
+    /** Mails the requester and the colleague that the manager rejected the swap. */
     public function rejected(SwapRequest $request): void
     {
         $this->tellEmployees([$request->getRequester(), $request->getTarget()], $request, SwapMailEvent::Rejected);
     }
 
-    /** @param list<Employee> $employees */
+    /**
+     * Queues a swap mail for each listed employee who is still active.
+     *
+     * @param list<Employee> $employees
+     */
     private function tellEmployees(array $employees, SwapRequest $request, SwapMailEvent $event): void
     {
         foreach ($employees as $employee) {
@@ -74,6 +84,7 @@ class SwapNotifier
         }
     }
 
+    /** Queues a swap mail for every login with the manager role. */
     private function tellManagers(SwapRequest $request, SwapMailEvent $event): void
     {
         foreach ($this->users->findManagers() as $manager) {
@@ -81,6 +92,7 @@ class SwapNotifier
         }
     }
 
+    /** Dispatches one SendSwapMail job for the given recipient user id. */
     private function queue(SwapRequest $request, int $recipientUserId, SwapMailEvent $event): void
     {
         $this->bus->dispatch(new SendSwapMail((int) $request->getId(), $recipientUserId, $event));

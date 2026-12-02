@@ -9,22 +9,26 @@ import { describeEmployeeCounts } from '../utils/employees.js'
 
 const NEW = 'new'
 
+// Manager page: the employee list with add, edit and deactivate.
 export default function EmployeesPage() {
   const { employees, loading, error, clearError, create, update, deactivate } =
     useEmployees()
   // null = dialog closed, NEW = adding, otherwise the employee being edited
   const [editing, setEditing] = useState(null)
 
+  // Clears errors and opens the dialog for a new or an existing employee.
   function open(target) {
     clearError()
     setEditing(target)
   }
 
+  // Clears errors and closes the dialog.
   function close() {
     clearError()
     setEditing(null)
   }
 
+  // Creates or updates the employee and closes the dialog when it was saved.
   async function handleSubmit(payload) {
     const saved =
       editing === NEW
@@ -34,6 +38,7 @@ export default function EmployeesPage() {
     return saved
   }
 
+  // Asks the manager to confirm, then deactivates the employee.
   function handleDeactivate(employee) {
     const message = `Deactivate ${employee.name}? They stay in past rosters but cannot be assigned to new shifts.`
     if (window.confirm(message)) deactivate(employee.id)

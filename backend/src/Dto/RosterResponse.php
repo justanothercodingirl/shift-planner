@@ -38,6 +38,8 @@ final class RosterResponse
     }
 
     /**
+     * The roster JSON with each shift; a shift missing from the assignments map gets none.
+     *
      * @param list<Shift>                  $shifts
      * @param array<int, list<Assignment>> $assignmentsByShift assignments keyed by shift id
      *

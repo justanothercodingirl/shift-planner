@@ -25,6 +25,7 @@ export default function AssignDialog({
     if (!shift && element.open) element.close()
   }, [shift])
 
+  // Runs an async action while the buttons show their busy state.
   async function withBusy(action) {
     setBusy(true)
     try {

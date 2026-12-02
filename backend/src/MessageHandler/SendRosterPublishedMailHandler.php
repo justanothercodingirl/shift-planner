@@ -29,6 +29,9 @@ final class SendRosterPublishedMailHandler
     ) {
     }
 
+    /**
+     * Sends the roster-published mail; a missing roster or employee is logged and dropped, a send error is logged and rethrown so Messenger retries.
+     */
     public function __invoke(SendRosterPublishedMail $message): void
     {
         $roster = $this->rosters->find($message->rosterId);

@@ -54,12 +54,19 @@ final class HoursCsvWriter
         return rtrim(rtrim(number_format($minutes / 60, 2, '.', ''), '0'), '.');
     }
 
-    /** @param list<string> $cells */
+    /**
+     * Joins the escaped cells of one row with commas.
+     *
+     * @param list<string> $cells
+     */
     private function line(array $cells): string
     {
         return implode(',', array_map($this->cell(...), $cells));
     }
 
+    /**
+     * Quotes a cell holding a comma, quote or line break, and puts a ' before a leading = + - @ (CSV formula injection).
+     */
     private function cell(string $text): string
     {
         if ('' !== $text && in_array($text[0], self::FORMULA_STARTS, true)) {

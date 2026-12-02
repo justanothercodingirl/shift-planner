@@ -18,12 +18,14 @@ class AvailabilityRepository extends ServiceEntityRepository
         parent::__construct($registry, Availability::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(Availability $availability): void
     {
         $this->getEntityManager()->persist($availability);
         $this->getEntityManager()->flush();
     }
 
+    /** Deletes the entity and flushes straight away. */
     public function remove(Availability $availability): void
     {
         $this->getEntityManager()->remove($availability);

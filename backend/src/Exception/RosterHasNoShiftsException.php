@@ -6,6 +6,7 @@ namespace App\Exception;
 
 final class RosterHasNoShiftsException extends DomainException
 {
+    /** 422 ROSTER_HAS_NO_SHIFTS: an empty roster cannot be published. */
     public function __construct(int $id)
     {
         parent::__construct(

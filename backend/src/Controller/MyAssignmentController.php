@@ -16,6 +16,9 @@ final class MyAssignmentController
     {
     }
 
+    /**
+     * GET /api/me/assignments: the signed-in employee's upcoming shifts with their week's planned minutes.
+     */
     #[Route('/api/me/assignments', methods: ['GET'])]
     public function list(): JsonResponse
     {

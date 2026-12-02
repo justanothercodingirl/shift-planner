@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import TextField from './TextField.jsx'
 
+// The email and password form of the sign-in page.
 export default function LoginForm({ onSubmit, loading }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
+  // Stops the page reload and signs in with the typed email and password.
   function handleSubmit(event) {
     event.preventDefault()
     onSubmit(email, password)

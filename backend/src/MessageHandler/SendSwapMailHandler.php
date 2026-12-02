@@ -29,6 +29,9 @@ final class SendSwapMailHandler
     ) {
     }
 
+    /**
+     * Sends one swap mail; a missing request or recipient is logged and dropped, a send error is logged and rethrown so Messenger retries.
+     */
     public function __invoke(SendSwapMail $message): void
     {
         $request = $this->swaps->find($message->swapRequestId);

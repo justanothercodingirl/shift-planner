@@ -14,6 +14,9 @@ use App\Enum\Position;
  */
 final class PositionMatchRule implements ShiftRule
 {
+    /**
+     * Returns POSITION_MISMATCH unless the required position is the employee's main or one of their additional positions.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         if ($employee->canWorkAs($shift->getRequiredPosition())) {

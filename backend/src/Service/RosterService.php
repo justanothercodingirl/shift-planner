@@ -27,6 +27,9 @@ class RosterService
     ) {
     }
 
+    /**
+     * Creates a draft roster for a week; throws InvalidArgumentException (bad date), WeekStartNotMondayException or RosterAlreadyExistsException (409).
+     */
     public function create(CreateRosterRequest $request): Roster
     {
         $weekStart = \DateTimeImmutable::createFromFormat('!Y-m-d', $request->weekStart)
@@ -46,18 +49,27 @@ class RosterService
         return $roster;
     }
 
-    /** @return list<Roster> */
+    /**
+     * Returns all rosters, newest week first.
+     *
+     * @return list<Roster>
+     */
     public function list(): array
     {
         return $this->rosters->findAllNewestFirst();
     }
 
+    /** Loads a roster by id or throws RosterNotFoundException. */
     public function get(int $id): Roster
     {
         return $this->rosters->find($id) ?? throw RosterNotFoundException::forId($id);
     }
 
-    /** @param string $weekStart the Monday of the week, as Y-m-d */
+    /**
+     * Finds the roster for a Y-m-d Monday; an impossible date or a missing roster throws RosterNotFoundException.
+     *
+     * @param string $weekStart the Monday of the week, as Y-m-d
+     */
     public function getByWeek(string $weekStart): Roster
     {
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $weekStart);
@@ -95,6 +107,8 @@ class RosterService
     }
 
     /**
+     * Builds one SHIFT_UNDERSTAFFED warning for each shift with fewer people than its headcount.
+     *
      * @param list<Shift>                  $shifts
      * @param array<int, list<Assignment>> $assignmentsByShift
      *
@@ -123,13 +137,21 @@ class RosterService
         return $warnings;
     }
 
-    /** @return list<Shift> */
+    /**
+     * Returns the roster's shifts ordered by date, then start time.
+     *
+     * @return list<Shift>
+     */
     public function shiftsOf(Roster $roster): array
     {
         return $this->shifts->findByRosterOrdered($roster);
     }
 
-    /** @return array<int, list<Assignment>> the roster's assignments, keyed by shift id */
+    /**
+     * Groups all of the roster's assignments by shift id, in one query.
+     *
+     * @return array<int, list<Assignment>> the roster's assignments, keyed by shift id
+     */
     public function assignmentsOf(Roster $roster): array
     {
         $byShift = [];

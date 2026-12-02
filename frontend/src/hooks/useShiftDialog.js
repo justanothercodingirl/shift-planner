@@ -7,8 +7,11 @@ export default function useShiftDialog() {
 
   return {
     dialog,
+    // Opens the dialog to add a shift on this date.
     openAdd: (date) => setDialog({ shift: null, date }),
+    // Opens the dialog to edit this shift.
     openEdit: (shift) => setDialog({ shift, date: shift.date }),
+    // Closes the dialog.
     close: () => setDialog(null),
   }
 }

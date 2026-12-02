@@ -2,6 +2,7 @@ import { sumHours } from '../utils/hours.js'
 import { formatHours } from '../utils/months.js'
 import StatCard from './StatCard.jsx'
 
+// Writes a number of hours as "N h".
 const hours = (total) => `${formatHours(total)} h`
 
 // The month in three numbers. The manager sees published, draft and the total

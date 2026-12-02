@@ -5,6 +5,7 @@
 // survive a refresh, as before.
 const KEY = 'shiftPlannerToken'
 
+// The saved token, or null when there is none or the browser blocks storage.
 export function readToken() {
   try {
     return sessionStorage.getItem(KEY)
@@ -13,6 +14,7 @@ export function readToken() {
   }
 }
 
+// Saves the token in sessionStorage; blocked storage is ignored.
 export function saveToken(token) {
   try {
     sessionStorage.setItem(KEY, token)
@@ -21,6 +23,7 @@ export function saveToken(token) {
   }
 }
 
+// Removes the saved token; blocked storage is ignored.
 export function clearToken() {
   try {
     sessionStorage.removeItem(KEY)

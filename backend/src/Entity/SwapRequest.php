@@ -85,26 +85,33 @@ class SwapRequest
         return $this->status->isOpen();
     }
 
+    /**
+     * Moves the request to accepted; LogicException if the step is not allowed (the user-facing 409 is SWAP_NOT_IN_STATE).
+     */
     public function accept(): void
     {
         $this->moveTo(SwapStatus::Accepted);
     }
 
+    /** Moves the request to declined; LogicException if the step is not allowed. */
     public function decline(): void
     {
         $this->moveTo(SwapStatus::Declined);
     }
 
+    /** Moves the request to cancelled; LogicException if the step is not allowed. */
     public function cancel(): void
     {
         $this->moveTo(SwapStatus::Cancelled);
     }
 
+    /** Moves the request to approved; LogicException if the step is not allowed. */
     public function approve(): void
     {
         $this->moveTo(SwapStatus::Approved);
     }
 
+    /** Moves the request to rejected; LogicException if the step is not allowed. */
     public function reject(): void
     {
         $this->moveTo(SwapStatus::Rejected);

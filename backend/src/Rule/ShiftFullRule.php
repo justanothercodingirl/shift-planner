@@ -15,6 +15,9 @@ final class ShiftFullRule implements ShiftRule
     {
     }
 
+    /**
+     * Returns SHIFT_FULL once the number of assignments has reached the shift's headcount, otherwise null.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         if ($this->assignments->countForShift($shift) < $shift->getHeadcount()) {

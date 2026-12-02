@@ -10,6 +10,7 @@ import SwapStatusBadge from './SwapStatusBadge.jsx'
 // One swap request: the shift, who asks whom, the status, and the buttons the
 // viewer may use (see actionsFor). onAction(action, request) runs the request.
 export default function SwapRequestRow({ request, viewer, busy, onAction }) {
+  // Asks for confirmation before an approval, then forwards the action.
   function handle(action) {
     if (action === 'approve') {
       const message = `Hand ${describeShift(request.shift)} over to ${request.target.name}?`

@@ -16,23 +16,30 @@ class RosterRepository extends ServiceEntityRepository
         parent::__construct($registry, Roster::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(Roster $roster): void
     {
         $this->getEntityManager()->persist($roster);
         $this->getEntityManager()->flush();
     }
 
+    /** Finds the roster whose Monday is the given date, or null. */
     public function findOneByWeekStart(\DateTimeImmutable $weekStart): ?Roster
     {
         return $this->findOneBy(['weekStart' => $weekStart]);
     }
 
-    /** @return list<Roster> */
+    /**
+     * Returns all rosters ordered by week start, newest first.
+     *
+     * @return list<Roster>
+     */
     public function findAllNewestFirst(): array
     {
         return $this->findBy([], ['weekStart' => 'DESC']);
     }
 
+    /** Deletes the entity and flushes straight away. */
     public function remove(Roster $roster): void
     {
         $this->getEntityManager()->remove($roster);

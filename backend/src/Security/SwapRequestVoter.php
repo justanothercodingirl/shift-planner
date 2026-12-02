@@ -28,12 +28,16 @@ final class SwapRequestVoter extends Voter
     /** Subject: a SwapRequest. Allowed for the employee who asked. */
     public const CANCEL = 'CANCEL_SWAP';
 
+    /** REQUEST_SWAP applies to an Assignment; ANSWER_SWAP and CANCEL_SWAP to a SwapRequest. */
     protected function supports(string $attribute, mixed $subject): bool
     {
         return (self::REQUEST === $attribute && $subject instanceof Assignment)
             || (in_array($attribute, [self::ANSWER, self::CANCEL], true) && $subject instanceof SwapRequest);
     }
 
+    /**
+     * REQUEST needs the assignment's owner, ANSWER the asked colleague, CANCEL the requester.
+     */
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
         $user = $token->getUser();
@@ -52,6 +56,7 @@ final class SwapRequestVoter extends Voter
         };
     }
 
+    /** True if the employee's login is the current user. */
     private function belongsTo(Employee $employee, User $user): bool
     {
         return $employee->getUser()->getUserIdentifier() === $user->getUserIdentifier();

@@ -37,6 +37,9 @@ final class ExceptionListener
     ) {
     }
 
+    /**
+     * Turns an exception on an /api path into the shared JSON error; other paths are left to Symfony.
+     */
     public function __invoke(ExceptionEvent $event): void
     {
         if (!str_starts_with($event->getRequest()->getPathInfo(), '/api')) {
@@ -46,6 +49,9 @@ final class ExceptionListener
         $event->setResponse($this->toResponse($event->getThrowable()));
     }
 
+    /**
+     * Maps an exception to a response: DomainException, validation 422, access denied 403, other HTTP errors, else 500 INTERNAL_ERROR (logged here).
+     */
     private function toResponse(\Throwable $exception): Response
     {
         if ($exception instanceof DomainException) {
@@ -84,6 +90,7 @@ final class ExceptionListener
         return $this->errors->create(500, 'INTERNAL_ERROR', 'Something went wrong on our side.');
     }
 
+    /** The 422 VALIDATION_FAILED response with one violation per broken field. */
     private function validationResponse(ValidationFailedException $exception): Response
     {
         $violations = [];

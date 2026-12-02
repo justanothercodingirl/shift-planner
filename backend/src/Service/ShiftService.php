@@ -25,17 +25,25 @@ class ShiftService
     ) {
     }
 
+    /** Loads a shift or throws ShiftNotFoundException. */
     public function get(int $id): Shift
     {
         return $this->shifts->find($id) ?? throw new ShiftNotFoundException($id);
     }
 
-    /** @return list<Assignment> the people assigned to the shift */
+    /**
+     * Returns the shift's assignments, ordered by employee name.
+     *
+     * @return list<Assignment> the people assigned to the shift
+     */
     public function assignmentsOf(Shift $shift): array
     {
         return $this->assignments->findByShift($shift);
     }
 
+    /**
+     * Validates the request and adds a shift to the roster; may throw ShiftOutsideRosterWeekException or InvalidShiftTimesException (422).
+     */
     public function create(int $rosterId, ShiftRequest $request): Shift
     {
         $roster = $this->rosters->get($rosterId);
@@ -47,6 +55,9 @@ class ShiftService
         return $shift;
     }
 
+    /**
+     * Validates and updates a shift, then notifies the assigned staff (published rosters only).
+     */
     public function update(int $id, ShiftRequest $request): Shift
     {
         $shift = $this->get($id);
@@ -60,6 +71,7 @@ class ShiftService
         return $shift;
     }
 
+    /** Deletes a shift and its assignments, then notifies the people who were on it. */
     public function delete(int $id): void
     {
         $shift = $this->get($id);
@@ -96,6 +108,7 @@ class ShiftService
         return [$date, $start, $end];
     }
 
+    /** Parses a date or time string in the given format, or throws InvalidArgumentException. */
     private function parse(string $format, string $value): \DateTimeImmutable
     {
         return \DateTimeImmutable::createFromFormat($format, $value)

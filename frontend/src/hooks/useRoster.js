@@ -13,6 +13,7 @@ export default function useRoster(weekStart) {
   const [creating, setCreating] = useState(false)
   const [version, setVersion] = useState(0)
 
+  // Refetches the week by bumping a version counter.
   const reload = useCallback(() => setVersion((current) => current + 1), [])
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function useRoster(weekStart) {
     }
   }, [run, weekStart, version])
 
+  // Creates the roster for this week, then reloads; a failure is kept as the action error.
   const createForThisWeek = useCallback(async () => {
     setActionError(null)
     setCreating(true)

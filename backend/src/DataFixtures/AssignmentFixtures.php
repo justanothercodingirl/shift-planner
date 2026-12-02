@@ -26,6 +26,9 @@ class AssignmentFixtures extends Fixture implements DependentFixtureInterface
         ['clara', 2], // Tuesday, kitchen
     ];
 
+    /**
+     * Creates the demo assignments from the shift and employee references; written directly, so the rules are not checked.
+     */
     public function load(ObjectManager $manager): void
     {
         foreach (self::ASSIGNMENTS as [$employee, $shiftIndex]) {

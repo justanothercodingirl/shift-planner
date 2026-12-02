@@ -23,6 +23,9 @@ final class RestPeriodRule implements ShiftRule
     ) {
     }
 
+    /**
+     * Returns REST_PERIOD for the shortest gap below the minimum rest (default 11 hours) before or after any non-overlapping shift.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         // Look far enough around the shift for the configured minimum: 2 days for 11 hours.
@@ -70,12 +73,17 @@ final class RestPeriodRule implements ShiftRule
         return null;
     }
 
+    /** The number of hours (a float) from one moment to another. */
     private function hoursBetween(\DateTimeImmutable $from, \DateTimeImmutable $to): float
     {
         return ($to->getTimestamp() - $from->getTimestamp()) / 3600;
     }
 
-    /** @param array{hours: float, previous: bool} $rest */
+    /**
+     * Builds the REST_PERIOD violation: "Only N hour(s) rest since the previous shift" or "before the next shift".
+     *
+     * @param array{hours: float, previous: bool} $rest
+     */
     private function violation(array $rest): Violation
     {
         $hours = Hours::format($rest['hours']);
@@ -88,6 +96,7 @@ final class RestPeriodRule implements ShiftRule
         ));
     }
 
+    /** True if both are the same shift, by identity or non-null id. */
     private function isSameShift(Shift $a, Shift $b): bool
     {
         return $a === $b || (null !== $a->getId() && $a->getId() === $b->getId());

@@ -22,6 +22,7 @@ class EmployeeFixtures extends Fixture implements DependentFixtureInterface
         'clara' => ['Clara', Position::Kitchen, ContractType::MiniJob, 10],
     ];
 
+    /** Creates one employee per demo user and registers an employee-* reference for each. */
     public function load(ObjectManager $manager): void
     {
         foreach (self::EMPLOYEES as $reference => $row) {

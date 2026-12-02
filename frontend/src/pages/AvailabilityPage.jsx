@@ -19,16 +19,19 @@ export default function AvailabilityPage() {
   // null = dialog closed, NEW = adding, otherwise the entry being edited
   const [editing, setEditing] = useState(null)
 
+  // Clears errors and opens the dialog for a new or an existing entry.
   function open(target) {
     clearError()
     setEditing(target)
   }
 
+  // Clears errors and closes the dialog.
   function close() {
     clearError()
     setEditing(null)
   }
 
+  // Creates or updates the entry and closes the dialog when it was saved.
   async function handleSubmit(payload) {
     const saved =
       editing === NEW
@@ -38,6 +41,7 @@ export default function AvailabilityPage() {
     return saved
   }
 
+  // Asks for confirmation, then deletes the entry.
   function handleDelete(entry) {
     if (window.confirm('Delete this entry?')) remove(entry.id)
   }

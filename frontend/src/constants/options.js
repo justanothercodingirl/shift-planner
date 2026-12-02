@@ -55,6 +55,7 @@ export const SWAP_STATUSES = [
   { value: 'cancelled', label: 'Cancelled', tone: 'neutral' },
 ]
 
+// The label of the option with this value, or the raw value when it is unknown.
 export function labelOf(options, value) {
   return options.find((option) => option.value === value)?.label ?? value
 }

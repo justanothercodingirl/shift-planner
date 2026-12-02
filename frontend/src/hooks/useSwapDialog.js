@@ -10,11 +10,13 @@ export default function useSwapDialog(shifts) {
   return {
     shift: shifts.find((shift) => shift.id === state.assignmentId) ?? null,
     openKey: state.openKey,
+    // Opens the dialog for this shift and bumps the open counter so the candidates load again.
     open: (shift) =>
       setState((current) => ({
         assignmentId: shift.id,
         openKey: current.openKey + 1,
       })),
+    // Closes the dialog by forgetting the assignment id.
     close: () => setState((current) => ({ ...current, assignmentId: null })),
   }
 }

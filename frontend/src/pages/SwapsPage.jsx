@@ -18,6 +18,7 @@ export default function SwapsPage() {
     requests: swaps.requests,
     viewer: { employeeId: user?.employeeId, isManager },
     busy: actions.busy,
+    // Runs the chosen swap action on a request.
     onAction: (action, request) => actions.answer(request.id, action),
   }
 

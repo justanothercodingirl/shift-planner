@@ -13,6 +13,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 class ErrorResponseFactory
 {
     /**
+     * The one shared error JSON; violations are included only when there are some.
+     *
      * @param list<array{code: string, reason: string}> $violations
      */
     public function create(int $status, string $code, string $message, array $violations = []): JsonResponse

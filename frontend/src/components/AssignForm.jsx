@@ -21,6 +21,7 @@ export default function AssignForm({ employees, busy, onAssign }) {
     ? choice
     : options[0].value
 
+  // Stops the page reload and assigns the selected employee.
   function handleSubmit(event) {
     event.preventDefault()
     onAssign(Number(selected))

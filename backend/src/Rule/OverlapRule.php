@@ -15,6 +15,9 @@ final class OverlapRule implements ShiftRule
     {
     }
 
+    /**
+     * Returns OVERLAP naming the first other shift (from a day before to a day after) that overlaps this one in time, otherwise null.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         // One day either side catches an overnight shift that spills over midnight.
@@ -48,6 +51,9 @@ final class OverlapRule implements ShiftRule
         return $a->getStartsAt() < $b->getEndsAt() && $b->getStartsAt() < $a->getEndsAt();
     }
 
+    /**
+     * True if both are the same shift, by identity or non-null id, so a shift is never checked against itself.
+     */
     private function isSameShift(Shift $a, Shift $b): bool
     {
         return $a === $b || (null !== $a->getId() && $a->getId() === $b->getId());

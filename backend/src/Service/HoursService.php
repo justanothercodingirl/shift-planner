@@ -35,6 +35,8 @@ class HoursService
     }
 
     /**
+     * Managers get every employee's published and draft hours; an employee gets only their own published hours; a login without an employee gets an empty list.
+     *
      * @param string $month "YYYY-MM"
      *
      * @return list<HoursRow> by employee name

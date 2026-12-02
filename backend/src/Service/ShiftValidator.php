@@ -22,6 +22,8 @@ class ShiftValidator
     }
 
     /**
+     * Runs every ShiftRule and returns all Violations (not just the first), sorted by code.
+     *
      * @return list<Violation> sorted by code, so the answer does not depend on the order rules were found in
      */
     public function validate(Employee $employee, Shift $shift): array
@@ -39,7 +41,11 @@ class ShiftValidator
         return $violations;
     }
 
-    /** @throws RuleViolationException when at least one rule is broken */
+    /**
+     * Throws RuleViolationException (422) carrying every violation if any rule is broken.
+     *
+     * @throws RuleViolationException when at least one rule is broken
+     */
     public function assertValid(Employee $employee, Shift $shift): void
     {
         $violations = $this->validate($employee, $shift);

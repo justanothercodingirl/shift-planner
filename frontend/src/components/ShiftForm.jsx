@@ -20,6 +20,7 @@ export default function ShiftForm({
   const form = useShiftForm(shift, date)
   const [busy, setBusy] = useState(false)
 
+  // Runs an async action while the buttons show their busy state.
   async function withBusy(action) {
     setBusy(true)
     try {
@@ -29,11 +30,13 @@ export default function ShiftForm({
     }
   }
 
+  // Stops the page reload and submits the form values.
   function handleSubmit(event) {
     event.preventDefault()
     withBusy(() => onSubmit(form.payload()))
   }
 
+  // Asks for confirmation, then deletes the shift.
   function handleDelete() {
     if (window.confirm('Delete this shift?')) withBusy(onDelete)
   }

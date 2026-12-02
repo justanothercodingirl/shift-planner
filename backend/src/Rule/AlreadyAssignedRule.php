@@ -15,6 +15,7 @@ final class AlreadyAssignedRule implements ShiftRule
     {
     }
 
+    /** Returns ALREADY_ASSIGNED if the employee is already on this shift, otherwise null. */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         if (!$this->assignments->isAssigned($shift, $employee)) {

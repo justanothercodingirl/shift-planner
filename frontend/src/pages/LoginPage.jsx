@@ -6,6 +6,7 @@ import LoginIntro from '../components/LoginIntro.jsx'
 import useAuth from '../hooks/useAuth.js'
 import useLogin from '../hooks/useLogin.js'
 
+// The sign-in page; a signed-in user is sent straight to the home page.
 export default function LoginPage() {
   const { isAuthenticated } = useAuth()
   const { submit, loading, error } = useLogin()

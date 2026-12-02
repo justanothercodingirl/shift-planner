@@ -11,6 +11,7 @@ export default function useSwapRequests() {
   const [error, setError] = useState(null)
   const [version, setVersion] = useState(0)
 
+  // Refetches the requests by bumping a version counter.
   const reload = useCallback(() => setVersion((current) => current + 1), [])
 
   useEffect(() => {

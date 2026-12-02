@@ -22,12 +22,14 @@ final class RosterController
     {
     }
 
+    /** GET /api/rosters: lists all rosters, newest week first, without shifts. */
     #[Route('', methods: ['GET'])]
     public function list(): JsonResponse
     {
         return new JsonResponse(array_map(RosterResponse::from(...), $this->rosters->list()));
     }
 
+    /** GET /api/rosters/{id}: one roster with its shifts and their assignments. */
     #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(int $id): JsonResponse
     {
@@ -41,6 +43,7 @@ final class RosterController
         return $this->withShifts($this->rosters->getByWeek($weekStart));
     }
 
+    /** Builds the roster JSON including its shifts and their assignments. */
     private function withShifts(Roster $roster): JsonResponse
     {
         return new JsonResponse(RosterResponse::withShifts(
@@ -50,6 +53,9 @@ final class RosterController
         ));
     }
 
+    /**
+     * POST /api/rosters/{id}/publish: publishes a draft and returns it with the understaffed-shift warnings.
+     */
     #[Route('/{id}/publish', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function publish(int $id): JsonResponse
     {
@@ -63,6 +69,7 @@ final class RosterController
         ));
     }
 
+    /** POST /api/rosters: creates an empty draft roster for a Monday; 201. */
     #[Route('', methods: ['POST'])]
     public function create(#[MapRequestPayload] CreateRosterRequest $request): JsonResponse
     {

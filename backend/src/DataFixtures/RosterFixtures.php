@@ -22,6 +22,9 @@ class RosterFixtures extends Fixture
         [5, '08:00', '14:00', Position::Barista, 2],
     ];
 
+    /**
+     * Creates the demo draft roster for next Monday with its shifts, and registers the roster-demo and shift-N references.
+     */
     public function load(ObjectManager $manager): void
     {
         $weekStart = (new \DateTimeImmutable('today'))->modify('monday this week')->modify('+1 week');

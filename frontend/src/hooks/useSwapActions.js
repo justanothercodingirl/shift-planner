@@ -10,6 +10,7 @@ export default function useSwapActions(reload) {
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
 
+  // Runs a call with busy tracking and reloads on success; true on success, false (with the error stored) on failure.
   const act = useCallback(
     async (call) => {
       setError(null)
@@ -31,9 +32,12 @@ export default function useSwapActions(reload) {
   return {
     error,
     busy,
+    // Forgets the last error.
     clearError: () => setError(null),
+    // POST: asks a colleague to take over one of my shifts.
     request: (assignmentId, targetEmployeeId) =>
       act((token) => requestSwap(token, assignmentId, targetEmployeeId)),
+    // POST: accept, decline, cancel, approve or reject a swap request.
     answer: (id, action) => act((token) => swapAction(token, id, action)),
   }
 }

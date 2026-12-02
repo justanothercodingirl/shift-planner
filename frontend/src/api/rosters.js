@@ -12,6 +12,7 @@ export function publishRoster(token, id) {
   return request(`/api/rosters/${id}/publish`, { method: 'POST', token })
 }
 
+// POST /api/rosters with the week's Monday: creates a draft roster.
 export function createRoster(token, weekStart) {
   return request('/api/rosters', {
     method: 'POST',

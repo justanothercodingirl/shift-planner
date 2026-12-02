@@ -19,6 +19,9 @@ final class UnavailableRule implements ShiftRule
     {
     }
 
+    /**
+     * Returns UNAVAILABLE if the shift overlaps an "unavailable" window on its day, or the next day for an overnight shift; touching is fine.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         $entries = $this->availabilities->findUnavailableByEmployee($employee);

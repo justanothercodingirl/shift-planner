@@ -28,6 +28,9 @@ class AvailabilityFixtures extends Fixture implements DependentFixtureInterface
         ['clara', Weekday::Tuesday, null, '10:00', '18:00', AvailabilityType::Preferred],
     ];
 
+    /**
+     * Creates the demo availability: weekly entries by weekday, one-off entries relative to the demo roster's Monday.
+     */
     public function load(ObjectManager $manager): void
     {
         $monday = $this->getReference('roster-demo', Roster::class)->getWeekStart();

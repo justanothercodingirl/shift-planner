@@ -11,6 +11,7 @@ export default function ApprovalCard({ request, version, busy, onAction }) {
   const check = useSwapCheck(request.id, version)
   const { requester, target } = request
 
+  // Asks the manager to confirm the hand-over, then approves.
   function approve() {
     const message = `Hand ${describeShift(request.shift)} over to ${target.name}?`
     if (window.confirm(message)) onAction('approve', request)

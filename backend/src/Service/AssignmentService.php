@@ -20,6 +20,9 @@ class AssignmentService
     ) {
     }
 
+    /**
+     * Assigns an active employee to a shift after every rule passes; throws EmployeeInactiveException or RuleViolationException (422), then notifies the employee.
+     */
     public function assign(int $shiftId, int $employeeId): Assignment
     {
         $shift = $this->shifts->get($shiftId);
@@ -39,6 +42,9 @@ class AssignmentService
         return $assignment;
     }
 
+    /**
+     * Removes an assignment and notifies the employee; throws AssignmentNotFoundException if the id is unknown.
+     */
     public function unassign(int $id): void
     {
         $assignment = $this->assignments->find($id) ?? throw new AssignmentNotFoundException($id);

@@ -7,6 +7,7 @@ export default function useLogin() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
+  // Signs in, tracking the loading state and keeping any error.
   async function submit(email, password) {
     setLoading(true)
     setError(null)

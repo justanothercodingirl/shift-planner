@@ -20,6 +20,9 @@ final class AssignmentController
     {
     }
 
+    /**
+     * POST /api/shifts/{id}/assignments: assigns an employee to the shift; 201, or 422 listing every broken rule.
+     */
     #[Route('/api/shifts/{id}/assignments', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function assign(int $id, #[MapRequestPayload] AssignRequest $request): JsonResponse
     {
@@ -29,6 +32,7 @@ final class AssignmentController
         );
     }
 
+    /** DELETE /api/assignments/{id}: removes an assignment; 204. */
     #[Route('/api/assignments/{id}', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function unassign(int $id): Response
     {

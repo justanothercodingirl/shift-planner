@@ -15,6 +15,7 @@ export default function EmployeeForm({ employee, error, onSubmit, onCancel }) {
     (type) => type.value === form.values.contractType,
   )
 
+  // Stops the page reload and submits the form values while showing the saving state.
   async function handleSubmit(event) {
     event.preventDefault()
     setSaving(true)

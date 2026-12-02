@@ -22,6 +22,9 @@ class SwapMailBuilder
     ) {
     }
 
+    /**
+     * Builds the plain-text mail for one swap step; managers outside the swap get a generic greeting.
+     */
     public function build(SwapRequest $request, User $recipient, SwapMailEvent $event): Email
     {
         $requester = $request->getRequester()->getName();
@@ -51,6 +54,9 @@ class SwapMailBuilder
         return null;
     }
 
+    /**
+     * The mail subject for each SwapMailEvent (no default arm: a new event needs a new line here).
+     */
     private function subject(SwapMailEvent $event, string $requester, string $colleague): string
     {
         return match ($event) {
@@ -64,6 +70,9 @@ class SwapMailBuilder
         };
     }
 
+    /**
+     * The mail text for each SwapMailEvent (no default arm: a new event needs a new line here).
+     */
     private function body(SwapMailEvent $event, string $requester, string $colleague, string $shift): string
     {
         return match ($event) {

@@ -20,6 +20,9 @@ class RosterChangedMailBuilder
     ) {
     }
 
+    /**
+     * Builds the "your roster changed" mail: the given sentence plus the updated roster as a PDF.
+     */
     public function build(Roster $roster, Employee $employee, string $description): Email
     {
         $week = WeekLabel::of($roster->getWeekStart());

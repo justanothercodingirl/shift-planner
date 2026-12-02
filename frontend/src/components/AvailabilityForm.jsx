@@ -17,6 +17,7 @@ export default function AvailabilityForm({ entry, error, onSubmit, onCancel }) {
   const timesError =
     error?.code === 'AVAILABILITY_TIMES_INVALID' ? error.message : null
 
+  // Stops the page reload and submits the form values while showing the saving state.
   async function handleSubmit(event) {
     event.preventDefault()
     setSaving(true)

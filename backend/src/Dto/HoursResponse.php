@@ -10,6 +10,8 @@ use App\Service\HoursRow;
 final class HoursResponse
 {
     /**
+     * The overview JSON for a month; draftHours is null for rows without draft minutes (the employee view).
+     *
      * @param list<HoursRow> $rows
      *
      * @return array{month: string, rows: list<array<string, mixed>>}

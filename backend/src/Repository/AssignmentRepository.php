@@ -21,29 +21,39 @@ class AssignmentRepository extends ServiceEntityRepository
         parent::__construct($registry, Assignment::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(Assignment $assignment): void
     {
         $this->getEntityManager()->persist($assignment);
         $this->getEntityManager()->flush();
     }
 
+    /** Deletes the entity and flushes straight away. */
     public function remove(Assignment $assignment): void
     {
         $this->getEntityManager()->remove($assignment);
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * True if the employee already has an assignment on this shift (the ALREADY_ASSIGNED rule).
+     */
     public function isAssigned(Shift $shift, Employee $employee): bool
     {
         return null !== $this->findOneBy(['shift' => $shift, 'employee' => $employee]);
     }
 
+    /** Counts the people assigned to the shift (the SHIFT_FULL rule). */
     public function countForShift(Shift $shift): int
     {
         return $this->count(['shift' => $shift]);
     }
 
-    /** @return list<Assignment> */
+    /**
+     * Returns the shift's assignments with the employees loaded, ordered by employee name.
+     *
+     * @return list<Assignment>
+     */
     public function findByShift(Shift $shift): array
     {
         return $this->createQueryBuilder('a')
@@ -144,7 +154,11 @@ class AssignmentRepository extends ServiceEntityRepository
         return array_values($query->getQuery()->getResult());
     }
 
-    /** @return list<Assignment> all assignments of all shifts in the roster, in one query */
+    /**
+     * Loads all assignments of all shifts in a roster in one query, ordered by employee name.
+     *
+     * @return list<Assignment> all assignments of all shifts in the roster, in one query
+     */
     public function findByRoster(Roster $roster): array
     {
         return $this->createQueryBuilder('a')

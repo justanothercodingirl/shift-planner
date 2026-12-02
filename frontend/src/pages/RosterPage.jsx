@@ -17,6 +17,7 @@ import useShiftDialog from '../hooks/useShiftDialog.js'
 import { countUnderstaffed, describeShiftCount } from '../utils/shifts.js'
 import { addDays, mondayOf, todayIso } from '../utils/weeks.js'
 
+// Manager page: week navigation, the week grid, the shift and assign dialogs, and publishing.
 export default function RosterPage() {
   const [weekStart, setWeekStart] = useState(() => mondayOf(todayIso()))
   const { status, roster, error, creating, createRoster, reload } =
@@ -27,22 +28,26 @@ export default function RosterPage() {
   const assignment = useAssignment(roster?.shifts ?? [], reload)
   const publishing = usePublishRoster(roster?.id, reload)
 
+  // Clears errors and opens the shift dialog to add a shift on this date.
   function handleAdd(date) {
     actions.clearError()
     shiftDialog.openAdd(date)
   }
 
+  // Clears errors and opens the shift dialog to edit this shift.
   function handleSelect(shift) {
     actions.clearError()
     shiftDialog.openEdit(shift)
   }
 
+  // Saves the shift and closes the dialog when it worked.
   async function handleSave(payload) {
     if (await actions.save(shiftDialog.dialog.shift, payload)) {
       shiftDialog.close()
     }
   }
 
+  // Deletes the open shift and closes the dialog when it worked.
   async function handleDelete() {
     if (await actions.remove(shiftDialog.dialog.shift)) shiftDialog.close()
   }

@@ -17,18 +17,24 @@ class ShiftRepository extends ServiceEntityRepository
         parent::__construct($registry, Shift::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(Shift $shift): void
     {
         $this->getEntityManager()->persist($shift);
         $this->getEntityManager()->flush();
     }
 
-    /** @return list<Shift> */
+    /**
+     * Returns a roster's shifts ordered by date, then start time.
+     *
+     * @return list<Shift>
+     */
     public function findByRosterOrdered(Roster $roster): array
     {
         return $this->findBy(['roster' => $roster], ['date' => 'ASC', 'startTime' => 'ASC']);
     }
 
+    /** Deletes the entity and flushes straight away. */
     public function remove(Shift $shift): void
     {
         $this->getEntityManager()->remove($shift);

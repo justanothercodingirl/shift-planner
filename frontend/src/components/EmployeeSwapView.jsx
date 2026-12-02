@@ -5,7 +5,9 @@ import SwapSection from './SwapSection.jsx'
 // An employee's swaps: the requests that need their answer, the ones they made,
 // and (only when there are any) the requests asked of them that are answered.
 export default function EmployeeSwapView({ requests, viewer, busy, onAction }) {
+  // True if the signed-in employee made this request.
   const mine = (request) => request.requester.id === viewer.employeeId
+  // True if this request was asked of the signed-in employee.
   const forMe = (request) => request.target.id === viewer.employeeId
   const toAnswer = requests.filter(
     (request) => forMe(request) && request.status === 'pending',
@@ -13,6 +15,7 @@ export default function EmployeeSwapView({ requests, viewer, busy, onAction }) {
   const earlier = requests.filter(
     (request) => forMe(request) && request.status !== 'pending',
   )
+  // Renders one request as a card.
   const card = (request) => (
     <MySwapCard
       key={request.id}

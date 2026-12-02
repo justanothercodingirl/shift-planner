@@ -23,6 +23,9 @@ final class HoursController
     ) {
     }
 
+    /**
+     * GET /api/hours?month=YYYY-MM (default: this month): planned hours, scoped by role in the service.
+     */
     #[Route('/api/hours', methods: ['GET'])]
     public function overview(#[MapQueryString] HoursQuery $query = new HoursQuery()): JsonResponse
     {
@@ -31,6 +34,9 @@ final class HoursController
         return new JsonResponse(HoursResponse::from($month, $this->hours->overview($month)));
     }
 
+    /**
+     * GET /api/hours/export?month=YYYY-MM: the same overview as a CSV download named hours-YYYY-MM.csv.
+     */
     #[Route('/api/hours/export', methods: ['GET'])]
     public function export(#[MapQueryString] HoursQuery $query = new HoursQuery()): Response
     {

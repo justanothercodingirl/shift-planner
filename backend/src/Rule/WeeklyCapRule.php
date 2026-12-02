@@ -19,6 +19,9 @@ final class WeeklyCapRule implements ShiftRule
     {
     }
 
+    /**
+     * Returns WEEKLY_CAP when this shift plus the employee's other shifts in that Monday to Sunday week exceed maxWeeklyHours.
+     */
     public function check(Employee $employee, Shift $shift): ?Violation
     {
         $monday = $this->mondayOf($shift->getDate());
@@ -53,6 +56,9 @@ final class WeeklyCapRule implements ShiftRule
         return $date->modify(sprintf('-%d days', (int) $date->format('N') - 1));
     }
 
+    /**
+     * True if both are the same shift, by identity or non-null id, so the shift is not counted twice.
+     */
     private function isSameShift(Shift $a, Shift $b): bool
     {
         return $a === $b || (null !== $a->getId() && $a->getId() === $b->getId());

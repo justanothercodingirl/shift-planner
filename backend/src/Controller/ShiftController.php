@@ -20,6 +20,7 @@ final class ShiftController
     {
     }
 
+    /** POST /api/rosters/{rosterId}/shifts: adds a shift to a roster; 201. */
     #[Route('/api/rosters/{rosterId}/shifts', requirements: ['rosterId' => '\d+'], methods: ['POST'])]
     public function create(int $rosterId, #[MapRequestPayload] ShiftRequest $request): JsonResponse
     {
@@ -29,6 +30,7 @@ final class ShiftController
         );
     }
 
+    /** PUT /api/shifts/{id}: updates a shift and returns it with its assignments. */
     #[Route('/api/shifts/{id}', requirements: ['id' => '\d+'], methods: ['PUT'])]
     public function update(int $id, #[MapRequestPayload] ShiftRequest $request): JsonResponse
     {
@@ -37,6 +39,7 @@ final class ShiftController
         return new JsonResponse(ShiftResponse::from($shift, $this->shifts->assignmentsOf($shift)));
     }
 
+    /** DELETE /api/shifts/{id}: deletes the shift and its assignments; 204. */
     #[Route('/api/shifts/{id}', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(int $id): Response
     {

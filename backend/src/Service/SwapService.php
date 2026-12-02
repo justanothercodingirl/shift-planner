@@ -131,6 +131,9 @@ class SwapService
         return $request;
     }
 
+    /**
+     * The colleague declines a pending swap (answer voter and state checked); notifies the requester.
+     */
     public function decline(int $id): SwapRequest
     {
         $request = $this->get($id);
@@ -236,11 +239,13 @@ class SwapService
         return $assignment;
     }
 
+    /** Loads a swap request or throws SwapRequestNotFoundException. */
     private function get(int $id): SwapRequest
     {
         return $this->swaps->find($id) ?? throw new SwapRequestNotFoundException($id);
     }
 
+    /** Throws AccessDeniedException unless the voter grants the attribute on the subject. */
     private function assertAllowed(string $attribute, object $subject): void
     {
         if (!$this->security->isGranted($attribute, $subject)) {
@@ -281,6 +286,7 @@ class SwapService
         throw new SwapAssignmentChangedException();
     }
 
+    /** Throws SwapShiftStartedException (422) if the shift's start is not in the future. */
     private function assertNotStarted(Shift $shift): void
     {
         if ($shift->getStartsAt() <= $this->clock->now()) {

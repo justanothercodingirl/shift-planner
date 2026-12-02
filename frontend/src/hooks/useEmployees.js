@@ -15,6 +15,7 @@ export default function useEmployees() {
   const [error, setError] = useState(null)
   const [version, setVersion] = useState(0)
 
+  // Refetches the list by bumping a version counter.
   const reload = useCallback(() => setVersion((current) => current + 1), [])
 
   useEffect(() => {
@@ -54,10 +55,14 @@ export default function useEmployees() {
     employees,
     loading,
     error,
+    // Forgets the last error.
     clearError: () => setError(null),
+    // POST /api/employees: adds an employee.
     create: (employee) => act((token) => createEmployee(token, employee)),
+    // PUT /api/employees/{id}: changes an employee.
     update: (id, employee) =>
       act((token) => updateEmployee(token, id, employee)),
+    // POST /api/employees/{id}/deactivate: marks an employee inactive.
     deactivate: (id) => act((token) => deactivateEmployee(token, id)),
   }
 }

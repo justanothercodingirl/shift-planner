@@ -3,6 +3,7 @@ import { sumHours } from '../utils/hours.js'
 import { formatHours } from '../utils/months.js'
 import Avatar from './Avatar.jsx'
 
+// Writes a number of hours as "N h".
 const hours = (value) => `${formatHours(value)} h`
 
 // The planned hours of one month, one row per employee. showDraft is true for the

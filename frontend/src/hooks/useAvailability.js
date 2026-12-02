@@ -17,6 +17,7 @@ export default function useAvailability(employeeId) {
   const [error, setError] = useState(null)
   const [version, setVersion] = useState(0)
 
+  // Refetches the list by bumping a version counter.
   const reload = useCallback(() => setVersion((current) => current + 1), [])
 
   useEffect(() => {
@@ -57,10 +58,14 @@ export default function useAvailability(employeeId) {
     entries,
     loading,
     error,
+    // Forgets the last error.
     clearError: () => setError(null),
+    // POST: adds an availability entry for this employee.
     create: (entry) =>
       act((token) => createAvailability(token, employeeId, entry)),
+    // PUT: changes one availability entry.
     update: (id, entry) => act((token) => updateAvailability(token, id, entry)),
+    // DELETE: removes one availability entry.
     remove: (id) => act((token) => deleteAvailability(token, id)),
   }
 }

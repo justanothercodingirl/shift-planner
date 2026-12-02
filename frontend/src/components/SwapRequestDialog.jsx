@@ -38,6 +38,7 @@ export default function SwapRequestDialog({
     ? choice
     : (options[0]?.value ?? '')
 
+  // Stops the page reload and sends the request for the selected colleague.
   function handleSubmit(event) {
     event.preventDefault()
     if (selected) onSend(Number(selected))

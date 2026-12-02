@@ -13,7 +13,11 @@ final readonly class Violation
     ) {
     }
 
-    /** @return array{code: string, reason: string} */
+    /**
+     * The violation as code and reason, ready for the JSON error response.
+     *
+     * @return array{code: string, reason: string}
+     */
     public function toArray(): array
     {
         return ['code' => $this->code, 'reason' => $this->reason];

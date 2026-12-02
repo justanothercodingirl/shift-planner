@@ -23,6 +23,9 @@ final class JwtCreatedListener
     {
     }
 
+    /**
+     * Adds employeeId and name to the login token (both null for a login without an employee profile).
+     */
     public function __invoke(JWTCreatedEvent $event): void
     {
         $user = $event->getUser();

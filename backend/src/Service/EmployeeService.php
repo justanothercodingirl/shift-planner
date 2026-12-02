@@ -24,17 +24,25 @@ class EmployeeService
     ) {
     }
 
-    /** @return list<Employee> */
+    /**
+     * Returns every employee, active and deactivated, ordered by name.
+     *
+     * @return list<Employee>
+     */
     public function list(): array
     {
         return $this->employees->findAllOrderedByName();
     }
 
+    /** Loads an employee or throws EmployeeNotFoundException. */
     public function get(int $id): Employee
     {
         return $this->employees->find($id) ?? throw new EmployeeNotFoundException($id);
     }
 
+    /**
+     * Creates a login (hashed password, employee role) plus the profile; throws EmailAlreadyUsedException (409) if the email exists.
+     */
     public function create(CreateEmployeeRequest $request): Employee
     {
         if (null !== $this->users->findOneByEmail($request->email)) {
@@ -60,6 +68,9 @@ class EmployeeService
         return $employee;
     }
 
+    /**
+     * Updates name, position, contract type, weekly hours and extra positions; throws EmployeeNotFoundException.
+     */
     public function update(int $id, UpdateEmployeeRequest $request): Employee
     {
         $employee = $this->get($id);
@@ -75,6 +86,7 @@ class EmployeeService
         return $employee;
     }
 
+    /** Marks the employee inactive and saves; nothing is deleted. */
     public function deactivate(int $id): Employee
     {
         $employee = $this->get($id);

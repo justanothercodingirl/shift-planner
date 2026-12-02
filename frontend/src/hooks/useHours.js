@@ -26,6 +26,7 @@ export default function useHours(month) {
     }
   }, [run, month])
 
+  // Fetches the month's CSV, saves it as hours-YYYY-MM.csv, and tracks the busy and error state.
   const downloadCsv = useCallback(async () => {
     setDownloadError(null)
     setDownloading(true)

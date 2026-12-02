@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CONTRACT_TYPES } from '../constants/options.js'
 
+// The suggested weekly hours for a contract type (from the SPEC table).
 function suggestedHours(contractType) {
   return CONTRACT_TYPES.find((type) => type.value === contractType)
     ?.suggestedHours
@@ -33,9 +34,11 @@ export default function useEmployeeForm(employee) {
   )
   const [hoursEdited, setHoursEdited] = useState(editing)
 
+  // Returns a setter for one form field.
   const setField = (field) => (value) =>
     setValues((current) => ({ ...current, [field]: value }))
 
+  // Sets the contract type and refreshes the suggested hours, unless the manager already edited them.
   function setContractType(contractType) {
     setValues((current) => ({
       ...current,
@@ -56,6 +59,7 @@ export default function useEmployeeForm(employee) {
     }))
   }
 
+  // Sets the weekly hours and remembers that they were edited by hand.
   function setHours(value) {
     setHoursEdited(true)
     setField('maxWeeklyHours')(value)

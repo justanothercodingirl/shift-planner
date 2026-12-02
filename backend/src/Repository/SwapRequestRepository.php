@@ -20,6 +20,7 @@ class SwapRequestRepository extends ServiceEntityRepository
         parent::__construct($registry, SwapRequest::class);
     }
 
+    /** Persists the entity and flushes straight away. */
     public function save(SwapRequest $request): void
     {
         $this->getEntityManager()->persist($request);
@@ -68,6 +69,9 @@ class SwapRequestRepository extends ServiceEntityRepository
         return array_values($query->getQuery()->getResult());
     }
 
+    /**
+     * Base query joining shift, requester and target, ordered newest first (created time, then id).
+     */
     private function newestFirst(): \Doctrine\ORM\QueryBuilder
     {
         return $this->createQueryBuilder('r')

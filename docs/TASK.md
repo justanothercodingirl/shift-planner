@@ -47,7 +47,7 @@ One task = one commit. Work in order.
 ## Phase 6: Finish
 - [x] 28. feat: add hours overview and CSV export
 - [x] 29. chore: add Docker setup for PHP, Postgres and Node
-- [ ] 30. chore: add GitHub Actions pipeline and README with screenshots
+- [x] 30. chore: add GitHub Actions pipeline and README with screenshots
 
 ## Phase 7: Visual Design
 - [x] 31. chore: add design tokens and base styles (tokens.css, buttons, badges, inputs ErrorMessage)
@@ -66,4 +66,5 @@ One task = one commit. Work in order.
 - [x] 42. chore: enable OPcache for the local API with a project php.ini
 - [x] 43. feat: fetch a roster week with one request
 - [x] 44. feat: add a loading spinner
-- [ ] 45. chore: run the Docker stack on the existing database volume
+- [x] 45. chore: run the Docker stack on the existing database volume
+- [ ] 46. docs: add a comment before every function

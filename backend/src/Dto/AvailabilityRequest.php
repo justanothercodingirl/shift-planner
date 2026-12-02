@@ -32,6 +32,7 @@ final readonly class AvailabilityRequest
     ) {
     }
 
+    /** Adds a 422 violation on "weekday" when both or neither of weekday and date are set. */
     #[Assert\Callback]
     public function validateWeekdayOrDate(ExecutionContextInterface $context): void
     {

@@ -11,6 +11,7 @@ export default function usePublishRoster(rosterId, reload) {
   const [outcome, setOutcome] = useState(null)
   const [busy, setBusy] = useState(false)
 
+  // POST publish: stores the warnings or the error for this roster, then reloads the week.
   const publish = useCallback(async () => {
     setOutcome(null)
     setBusy(true)
@@ -32,6 +33,7 @@ export default function usePublishRoster(rosterId, reload) {
     busy,
     warnings: current?.warnings ?? [],
     error: current?.error ?? null,
+    // Forgets the publish result so the notice disappears.
     dismissWarnings: () => setOutcome(null),
   }
 }

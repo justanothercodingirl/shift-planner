@@ -19,11 +19,13 @@ export default function MyShiftsPage() {
   const dialog = useSwapDialog(shifts)
   const candidates = useSwapCandidates(dialog.shift?.id ?? null, dialog.openKey)
 
+  // Clears the previous error and opens the swap dialog for this shift.
   function handleRequestSwap(shift) {
     actions.clearError()
     dialog.open(shift)
   }
 
+  // Sends the swap request and closes the dialog when it worked.
   async function handleSend(colleagueId) {
     if (await actions.request(dialog.shift.id, colleagueId)) dialog.close()
   }

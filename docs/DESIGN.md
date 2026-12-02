@@ -1,7 +1,7 @@
 # Design
 
 How Shift Planner looks. Behaviour lives in SPEC.md, not here.
-Approved mockups: `docs/design/` (PNG per screen, numbered as in the table below).
+Approved mockups: `design/` (PNG per screen, numbered as in the table below).
 If a mockup and this file disagree, change this file first and log it in DECISIONS.md.
 
 ## Mood
@@ -88,6 +88,6 @@ Violation examples:
 - POSITION_MISMATCH: Shift needs barista, Clara is kitchen
 
 ## Workflow
-1. Design in Claude Design, export each screen to `docs/design/NN-name.png`.
+1. Design in Claude Design, export each screen to `design/NN-name.png`.
 2. Build with one task from `docs/task.md` per screen group (restyle only, no behaviour change).
 3. Claude Code plans, waits for approval, then commits. Compare the result with the PNG before the commit.

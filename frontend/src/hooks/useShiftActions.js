@@ -9,6 +9,7 @@ export default function useShiftActions(rosterId, reload) {
   const run = useAuthedRequest()
   const [error, setError] = useState(null)
 
+  // Runs a call and reloads the week; true on success, false (with the error stored) on failure.
   const act = useCallback(
     async (call) => {
       setError(null)
@@ -26,12 +27,14 @@ export default function useShiftActions(rosterId, reload) {
 
   return {
     error,
+    // Forgets the last error.
     clearError: () => setError(null),
     // shift is the shift being edited, or null when adding a new one
     save: (shift, payload) =>
       shift
         ? act((token) => updateShift(token, shift.id, payload))
         : act((token) => createShift(token, rosterId, payload)),
+    // DELETE /api/shifts/{id}: removes the shift.
     remove: (shift) => act((token) => deleteShift(token, shift.id)),
   }
 }

@@ -6,6 +6,9 @@ namespace App\Exception;
 
 final class SwapAssignmentChangedException extends DomainException
 {
+    /**
+     * 409 SWAP_ASSIGNMENT_CHANGED: the assignment was removed or given to someone else, so the request is cancelled.
+     */
     public function __construct()
     {
         parent::__construct(

@@ -1,5 +1,6 @@
 import { request } from './client.js'
 
+// GET /api/swap-requests: the requests the signed-in user may see.
 export function listSwapRequests(token) {
   return request('/api/swap-requests', { token })
 }

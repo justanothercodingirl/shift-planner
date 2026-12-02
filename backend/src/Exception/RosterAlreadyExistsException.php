@@ -6,6 +6,7 @@ namespace App\Exception;
 
 final class RosterAlreadyExistsException extends DomainException
 {
+    /** 409 ROSTER_ALREADY_EXISTS: this week already has a roster. */
     public function __construct(string $weekStart)
     {
         parent::__construct(

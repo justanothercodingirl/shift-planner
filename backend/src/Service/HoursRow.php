@@ -20,6 +20,7 @@ final readonly class HoursRow
     ) {
     }
 
+    /** Published plus draft minutes, a hidden (null) draft figure counting as 0. */
     public function totalMinutes(): int
     {
         return $this->publishedMinutes + ($this->draftMinutes ?? 0);

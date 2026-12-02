@@ -22,11 +22,15 @@ final class AvailabilityVoter extends Voter
     public const VIEW = 'VIEW_AVAILABILITY';
     public const MANAGE = 'MANAGE_AVAILABILITY';
 
+    /** Handles VIEW_AVAILABILITY and MANAGE_AVAILABILITY on an Employee only. */
     protected function supports(string $attribute, mixed $subject): bool
     {
         return in_array($attribute, [self::VIEW, self::MANAGE], true) && $subject instanceof Employee;
     }
 
+    /**
+     * MANAGE needs the owner; VIEW allows the owner or a manager. A 403 here usually means the wrong employee.
+     */
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
     {
         $user = $token->getUser();

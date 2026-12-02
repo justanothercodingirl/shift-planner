@@ -22,6 +22,7 @@ export default function useShiftForm(shift, date) {
       : { ...NEW_SHIFT, date },
   )
 
+  // Returns a setter for one form field.
   const setField = (field) => (value) =>
     setValues((current) => ({ ...current, [field]: value }))
 

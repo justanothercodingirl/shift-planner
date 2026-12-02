@@ -25,6 +25,9 @@ class UserFixtures extends Fixture
     {
     }
 
+    /**
+     * Creates the demo logins (one manager, three employees) with the shared dev password, and registers user-* references.
+     */
     public function load(ObjectManager $manager): void
     {
         foreach (self::USERS as $reference => [$email, $role]) {

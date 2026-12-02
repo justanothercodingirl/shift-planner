@@ -1,5 +1,6 @@
 // The one place that talks to the server. Components never call fetch directly.
 
+// The error every failed request throws: HTTP status, API error code, message and rule violations.
 export class ApiError extends Error {
   constructor({ status, code, message, violations = [] }) {
     super(message)
@@ -39,6 +40,7 @@ export async function requestFile(path, { token } = {}) {
   return response.blob()
 }
 
+// The one fetch wrapper: sends JSON with the bearer token, returns the parsed JSON, and throws an ApiError on a network or HTTP error.
 export async function request(path, { method = 'GET', body, token } = {}) {
   const headers = { Accept: 'application/json' }
   if (body !== undefined) headers['Content-Type'] = 'application/json'

@@ -23,12 +23,14 @@ function startingToken() {
 export default function AuthProvider({ children }) {
   const [token, setToken] = useState(startingToken)
 
+  // Calls the login API, saves the token to sessionStorage and into state.
   const login = useCallback(async (email, password) => {
     const received = await loginRequest(email, password)
     saveToken(received)
     setToken(received)
   }, [])
 
+  // Clears the saved token and the token state.
   const logout = useCallback(() => {
     clearToken()
     setToken(null)

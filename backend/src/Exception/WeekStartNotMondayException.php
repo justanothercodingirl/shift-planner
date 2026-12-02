@@ -6,6 +6,7 @@ namespace App\Exception;
 
 final class WeekStartNotMondayException extends DomainException
 {
+    /** 422 WEEK_START_NOT_MONDAY: a roster week must start on a Monday. */
     public function __construct(string $weekStart)
     {
         parent::__construct(

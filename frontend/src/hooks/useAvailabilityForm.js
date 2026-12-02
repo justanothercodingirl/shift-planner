@@ -24,6 +24,7 @@ export default function useAvailabilityForm(entry) {
       : NEW_ENTRY,
   )
 
+  // Returns a setter for one form field.
   const setField = (field) => (value) =>
     setValues((current) => ({ ...current, [field]: value }))
 

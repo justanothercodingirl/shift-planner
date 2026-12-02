@@ -23,6 +23,9 @@ class RosterChangeNotifier
     {
     }
 
+    /**
+     * Queues a "You were added to ..." mail, only for a published roster and an active employee.
+     */
     public function assigned(Assignment $assignment): void
     {
         $this->tell(
@@ -32,6 +35,9 @@ class RosterChangeNotifier
         );
     }
 
+    /**
+     * Queues a "You were taken off ..." mail, only for a published roster and an active employee.
+     */
     public function unassigned(Assignment $assignment): void
     {
         $this->tell(
@@ -42,6 +48,8 @@ class RosterChangeNotifier
     }
 
     /**
+     * Queues a "shift changed" mail for each assigned person; does nothing if the before and after descriptions are identical.
+     *
      * @param string           $before      the shift in words before the change
      * @param string           $after       the shift in words after the change
      * @param list<Assignment> $assignments the people on the shift
@@ -58,6 +66,8 @@ class RosterChangeNotifier
     }
 
     /**
+     * Queues a "shift was cancelled" mail for each person who was on the deleted shift.
+     *
      * @param string           $description the shift in words, taken before it was deleted
      * @param list<Assignment> $assignments the people who were on it
      */
@@ -68,6 +78,9 @@ class RosterChangeNotifier
         }
     }
 
+    /**
+     * Dispatches SendRosterChangedMail unless the roster is a draft or the employee is deactivated.
+     */
     private function tell(Roster $roster, Employee $employee, string $description): void
     {
         if (!$roster->isPublished() || !$employee->isActive()) {

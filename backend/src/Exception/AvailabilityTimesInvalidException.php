@@ -6,6 +6,7 @@ namespace App\Exception;
 
 final class AvailabilityTimesInvalidException extends DomainException
 {
+    /** 422 AVAILABILITY_TIMES_INVALID: the end is not after the start. */
     public function __construct(string $startTime, string $endTime)
     {
         parent::__construct(

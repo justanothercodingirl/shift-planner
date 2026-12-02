@@ -100,6 +100,8 @@ class RosterPdfRenderer
     }
 
     /**
+     * Table rows for one day: the day name on the first row only and no merged cells (dompdf loses them across page breaks).
+     *
      * @param list<Shift>                  $dayShifts
      * @param array<int, list<Assignment>> $assignments by shift id
      */
@@ -133,7 +135,11 @@ class RosterPdfRenderer
         return $this->e($start.'–'.$end).($end < $start ? ' <span class="next-day">+1 day</span>' : '');
     }
 
-    /** @param list<Assignment> $assignments */
+    /**
+     * The names working a shift, plus "N open" when it is short of people.
+     *
+     * @param list<Assignment> $assignments
+     */
     private function peopleOf(Shift $shift, array $assignments): string
     {
         $names = array_map(

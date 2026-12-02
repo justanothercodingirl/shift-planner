@@ -24,7 +24,11 @@ class AvailabilityService
     ) {
     }
 
-    /** @return list<Availability> */
+    /**
+     * Returns an employee's availability entries after the voter's VIEW check; AccessDeniedException (403) if refused.
+     *
+     * @return list<Availability>
+     */
     public function list(int $employeeId): array
     {
         $employee = $this->employees->get($employeeId);
@@ -33,6 +37,9 @@ class AvailabilityService
         return $this->availabilities->findByEmployee($employee);
     }
 
+    /**
+     * Creates an entry after the MANAGE and overlap checks; may throw AccessDeniedException, AvailabilityTimesInvalidException or AvailabilityOverlapException.
+     */
     public function create(int $employeeId, AvailabilityRequest $request): Availability
     {
         $employee = $this->employees->get($employeeId);
@@ -45,6 +52,9 @@ class AvailabilityService
         return $entry;
     }
 
+    /**
+     * Replaces an entry's values after the MANAGE check, validating times and overlap; throws AvailabilityNotFoundException.
+     */
     public function update(int $id, AvailabilityRequest $request): Availability
     {
         $entry = $this->get($id);
@@ -58,6 +68,9 @@ class AvailabilityService
         return $entry;
     }
 
+    /**
+     * Deletes an entry after the MANAGE check; throws AvailabilityNotFoundException or AccessDeniedException.
+     */
     public function delete(int $id): void
     {
         $entry = $this->get($id);
@@ -66,6 +79,7 @@ class AvailabilityService
         $this->availabilities->remove($entry);
     }
 
+    /** Loads an availability entry or throws AvailabilityNotFoundException. */
     private function get(int $id): Availability
     {
         return $this->availabilities->find($id) ?? throw new AvailabilityNotFoundException($id);
@@ -97,11 +111,13 @@ class AvailabilityService
         }
     }
 
+    /** True if both are the same entry, by identity or by non-null id. */
     private function isSame(Availability $a, ?Availability $b): bool
     {
         return null !== $b && ($a === $b || (null !== $a->getId() && $a->getId() === $b->getId()));
     }
 
+    /** Throws AccessDeniedException unless the voter grants the attribute on the employee. */
     private function assertAllowed(string $attribute, Employee $employee): void
     {
         if (!$this->authorization->isGranted($attribute, $employee)) {
@@ -109,6 +125,7 @@ class AvailabilityService
         }
     }
 
+    /** Parses a date or time string in the given format, or throws InvalidArgumentException. */
     private function parse(string $format, string $value): \DateTimeImmutable
     {
         return \DateTimeImmutable::createFromFormat($format, $value)
